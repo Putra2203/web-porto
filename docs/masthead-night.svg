@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 326" width="1200" height="326" role="img" aria-label="Erdin Putra — Editorial Broadsheet Portfolio (Night Edition)">
+  <defs>
+    <!-- Authentic 56% horizontal paper-fold crease split -->
+    <clipPath id="mast-top-n">
+      <rect x="0" y="0" width="1200" height="162" />
+    </clipPath>
+    <clipPath id="mast-low-n">
+      <rect x="0" y="162" width="1200" height="170" />
+    </clipPath>
+    <!-- Subtle 45-deg halftone corner screen -->
+    <pattern id="dots-night" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="4" cy="4" r="0.8" fill="#5c5b58" opacity="0.28" />
+    </pattern>
+    <!-- Subtle paper fold highlight band -->
+    <linearGradient id="fold-shade-n" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="50%" stop-color="#000000" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Night Edition Newsprint Base (#252628) -->
+  <rect x="0" y="0" width="1200" height="326" fill="#252628" />
+  <rect x="0" y="0" width="1200" height="326" fill="url(#dots-night)" />
+  <rect x="0.75" y="0.75" width="1198.5" height="324.5" fill="none" stroke="#5c5b58" stroke-width="1.5" />
+
+  <!-- Four Press Crop Marks -->
+  <g stroke="#e0dcd3" stroke-width="1.25" fill="none">
+    <path d="M18 32 H30 V20" />
+    <path d="M1182 32 H1170 V20" />
+    <path d="M18 294 H30 V306" />
+    <path d="M1182 294 H1170 V306" />
+  </g>
+
+  <!-- CMYK 7-Patch Press Colour Bar (screen overprint palette — Night Edition) -->
+  <g transform="translate(46, 22)">
+    <rect x="0" y="0" width="96" height="15" fill="#e0dcd3" />
+    <rect x="99" y="0" width="96" height="15" fill="#62bddb" />
+    <rect x="198" y="0" width="96" height="15" fill="#e791ad" />
+    <rect x="297" y="0" width="96" height="15" fill="#e4d265" />
+    <!-- Cyan over Magenta (screen mix) -->
+    <rect x="396" y="0" width="96" height="15" fill="#c7bdd6" />
+    <!-- Cyan over Yellow (screen mix) -->
+    <rect x="495" y="0" width="96" height="15" fill="#c5ddd3" />
+    <!-- Magenta over Yellow (screen mix) -->
+    <rect x="594" y="0" width="96" height="15" fill="#ebd1bd" />
+
+    <g font-family="'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#a9a59d">
+      <text x="0" y="28">FOLD</text>
+      <text x="99" y="28">WORKS</text>
+      <text x="198" y="28">CRAFT</text>
+      <text x="297" y="28">CAREER</text>
+      <text x="396" y="28">CUT &amp; PASTE</text>
+      <text x="495" y="28">PUZZLES</text>
+      <text x="594" y="28">COLOPHON</text>
+    </g>
+
+    <!-- Registration Crosshair Target -->
+    <g transform="translate(1090, 9)" stroke="#e0dcd3" stroke-width="1.15" fill="none">
+      <circle cx="0" cy="0" r="6" />
+      <path d="M0 -10 V10 M-10 0 H10" />
+    </g>
+    <text x="1072" y="12.5" text-anchor="end" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#a9a59d">NIGHT EDITION · PROOF #01</text>
+  </g>
+
+  <!-- Subtle Hairline below Colour Bar -->
+  <line x1="46" y1="64" x2="1154" y2="64" stroke="#5c5b58" stroke-width="0.75" />
+
+  <!-- Left Ear: Career Quick Stats -->
+  <g transform="translate(46, 108)">
+    <line x1="0" y1="0" x2="210" y2="0" stroke="#e0dcd3" stroke-width="1.2" />
+    <text x="0" y="18" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#e0dcd3">CAREER</text>
+    <text x="0" y="50" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="-0.8" fill="#e0dcd3">2+ YRS</text>
+    <text x="0" y="69" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" fill="#a9a59d">Jakarta. Next.js &amp; Laravel.</text>
+    <text x="0" y="84" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" fill="#a9a59d">Open to talk.</text>
+    <line x1="0" y1="98" x2="210" y2="98" stroke="#e0dcd3" stroke-width="1.2" />
+  </g>
+
+  <!-- Right Ear: Edition Notice -->
+  <g transform="translate(944, 108)">
+    <line x1="0" y1="0" x2="210" y2="0" stroke="#e0dcd3" stroke-width="1.2" />
+    <text x="210" y="18" text-anchor="end" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#e0dcd3">EDITION</text>
+    <text x="210" y="50" text-anchor="end" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="-0.8" fill="#e0dcd3">No.1</text>
+    <text x="210" y="69" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" fill="#a9a59d">Free. Unfold to read.</text>
+    <text x="210" y="84" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" fill="#a9a59d">Zero Three.js · Zero GSAP.</text>
+    <line x1="0" y1="98" x2="210" y2="98" stroke="#e0dcd3" stroke-width="1.2" />
+  </g>
+
+  <!-- Subtle Horizontal Paper-Fold Shadow Band at 56% Masthead Crease -->
+  <rect x="290" y="154" width="620" height="16" fill="url(#fold-shade-n)" />
+
+  <!-- Center Masthead: Upper 56% -->
+  <g clip-path="url(#mast-top-n)">
+    <text x="600" y="198" text-anchor="middle" font-family="'Playfair Display', 'Didot', 'Bodoni MT', Georgia, 'Times New Roman', serif" font-size="116" font-weight="800" letter-spacing="-3.2" fill="#e0dcd3">Erdin Putra</text>
+  </g>
+  <!-- Center Masthead: Lower 44% shifted +3.4px along the physical fold crease -->
+  <g clip-path="url(#mast-low-n)" transform="translate(3.4, 0)">
+    <text x="600" y="198" text-anchor="middle" font-family="'Playfair Display', 'Didot', 'Bodoni MT', Georgia, 'Times New Roman', serif" font-size="116" font-weight="800" letter-spacing="-3.2" fill="#e0dcd3">Erdin Putra</text>
+  </g>
+  <!-- Hairline Paper Crease across the Masthead -->
+  <line x1="295" y1="162" x2="905" y2="162" stroke="#252628" stroke-width="1.2" opacity="0.9" />
+  <line x1="295" y1="162.6" x2="905" y2="162.6" stroke="#62bddb" stroke-width="0.55" stroke-dasharray="3 4" opacity="0.45" />
+
+  <!-- Double-Ruled Dateline Bar -->
+  <g transform="translate(46, 240)">
+    <line x1="0" y1="0" x2="1108" y2="0" stroke="#e0dcd3" stroke-width="2.2" />
+    <text x="0" y="21" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.1" fill="#a9a59d">ASTRO 5 SSG · 5 WEBGL2 ENGINES · 14 GLSL SHADERS</text>
+    <text x="554" y="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" font-style="italic" fill="#e0dcd3">Every build live. None of it boilerplate.</text>
+    <text x="1108" y="21" text-anchor="end" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.1" fill="#a9a59d">FIRST EDITION · DKI JAKARTA, INDONESIA</text>
+    <line x1="0" y1="32" x2="1108" y2="32" stroke="#e0dcd3" stroke-width="1" />
+  </g>
+
+  <!-- Mini Perforated Deck Caption -->
+  <g transform="translate(46, 298)">
+    <line x1="0" y1="0" x2="395" y2="0" stroke="#5c5b58" stroke-width="1" stroke-dasharray="4 4" />
+    <text x="554" y="4" text-anchor="middle" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#a9a59d">FULL STACK ENGINEER · BIGMOVE INTELLIGENT</text>
+    <line x1="713" y1="0" x2="1108" y2="0" stroke="#5c5b58" stroke-width="1" stroke-dasharray="4 4" />
+  </g>
+</svg>

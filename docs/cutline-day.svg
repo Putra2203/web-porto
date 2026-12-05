@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="1200" height="28" role="presentation" aria-hidden="true">
+  <g stroke="#2d2926" stroke-width="1" fill="none">
+    <circle cx="10" cy="14" r="4.5" />
+    <path d="M10 6 V22 M2 14 H18" />
+    <circle cx="1190" cy="14" r="4.5" />
+    <path d="M1190 6 V22 M1182 14 H1198" />
+  </g>
+  <line x1="28" y1="14" x2="500" y2="14" stroke="#92908b" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="600" y="17.5" text-anchor="middle" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2.2" fill="#58544e">&#x2702;&#x2002;THE FOLD · CUTLINE&#x2002;&#x2702;</text>
+  <line x1="700" y1="14" x2="1172" y2="14" stroke="#92908b" stroke-width="1.2" stroke-dasharray="5 5" />
+</svg>
