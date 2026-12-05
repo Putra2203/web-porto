@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import ColourBar from '../components/ColourBar.astro';
+import CropMarks from '../components/CropMarks.astro';
+import Cutline from '../components/Cutline.astro';
+import FolioHeader from '../components/FolioHeader.astro';
+import HalftoneCanvas from '../components/HalftoneCanvas.astro';
+import { PROFILE } from '../data/profile';
+import { PROJECTS } from '../data/projects';
+---
+
+<Base
+  title={`Selected Works. ${PROFILE.masthead}`}
+  currentPath="/works/"
+  pageLabel="Page 2 · Works"
+  patchClass="patch--c"
+>
+  <div data-taxi-view data-path="/works/" data-page="Page 2 · Works" data-patch="patch--c">
+    <Cutline label="Cut for Page 2 · Selected Works" />
+    <ColourBar currentPath="/works/" />
+
+    <!-- data-reels activates Top & Bottom 10-Strip 3D CSS Rollers + SVG #reel-smear blur -->
+    <div class="sheet page" data-reels>
+      <CropMarks />
+      <FolioHeader pageLabel="Page 2 · Works" />
+
+      <div class="opener slab" data-arrive="slab" style="--plate-ink: var(--cyan);">
+        <span class="plate-tag">
+          <span class="patch patch--solid patch--c" aria-hidden="true"></span>
+          <span class="label">Page 2 · The Cyan Plate · Selected Works</span>
+        </span>
+        <h1 class="hed-1" data-fit="2">Six platforms shipped across five teams</h1>
+        <p class="dek">
+          Every preview below is screened in 45°/75° halftone. Hover to inspect sharp full colour through the printer’s loupe, or click any card to open the full case brief.
+        </p>
+      </div>
+
+      <!-- Continuous Web Hero + Editorial Context -->
+      <section class="band">
+        <div class="span-4" style="display:grid;gap:var(--space-2);">
+          <HalftoneCanvas
+            name="web"
+            variant="hero"
+            alt="A continuous roll of paper feeding a printing press over a steel roller."
+            caption="One continuous roll: live marketplaces, booking engines, analytics, and government inventory."
+          />
+        </div>
+
+        <aside class="span-2 ruled word" aria-label="Production overview">
+          <dl>
+            <dt>Primary Stack</dt>
+            <dd>Next.js, React, TypeScript, Tailwind CSS on the frontend; Laravel &amp; RESTful APIs on the backend.</dd>
+            <dt>Hybrid Inspection</dt>
+            <dd>Halftone at rest; move your mouse across any project plate to pull full-colour UI detail into focus.</dd>
+          </dl>
+          <HalftoneCanvas
+            name="links"
+            duo="cyan"
+            pitch={4}
+            loop={7}
+            variant="small"
+            alt="Five small pages linked together sequentially by cyan lines."
+            caption="Connected storefronts, APIs, and internal consoles."
+          />
+        </aside>
+      </section>
+
+      <hr class="rule-section" />
+
+      <!-- 6 Shipped Projects Grid (Hybrid Halftone + Full-Color Loupe + Click Modal) -->
+      <section class="band" aria-label="Shipped projects">
+        {
+          PROJECTS.map((project, idx) => (
+            <article class={`project-card span-3${idx % 2 === 1 ? ' ruled' : ''}`}>
+              <div class="project-card__meta agate">
+                <span>
+                  <b>{project.number}</b> · {project.org}
+                </span>
+                <span>{project.period}</span>
+              </div>
+
+              <HalftoneCanvas
+                name={`proj-${project.artKind}`}
+                duo={project.accent}
+                variant="project"
+                hybrid={project.artKind}
+                image={project.image}
+                openProjectId={project.id}
+                alt={`${project.title} interface preview`}
+                caption="Hover for full-colour loupe · Click to enlarge case brief"
+              />
+
+              <h2 class="hed-2" data-fit="2">
+                <a href={`#proj-${project.id}`} data-open-project={project.id} data-taxi-ignore>
+                  {project.title}
+                </a>
+              </h2>
+              <p class="dek" style="font-size:1.05rem;">{project.dek}</p>
+              <p>{project.description}</p>
+
+              <div class="project-tags" aria-label="Tech stack">
+                {project.stack.map((tag) => <span class="project-tag">{tag}</span>)}
+              </div>
+
+              <div>
+                <button type="button" class="button button--ghost" data-open-project={project.id}>
+                  Inspect full-colour proof <span class="manicule" aria-hidden="true">☞</span>
+                </button>
+              </div>
+            </article>
+          ))
+        }
+      </section>
+
+      <section class="band">
+        <div class="span-all desk">
+          <h2 class="label">The Desk · Run the Press</h2>
+          <p class="hed-3">It is running now.</p>
+          <p>
+            On desktop, this page bends over a top and bottom cylinder made from ten perspective strips. Scroll faster and the vertical SVG shutter blur engages while the CMYK plates drift briefly out of register.
+          </p>
+        </div>
+      </section>
+
+      <nav class="page-nav agate" aria-label="Other pages">
+        <a href="/"><span class="manicule" aria-hidden="true">☜</span> Page 1: Fold</a>
+        <a href="/craft/">Page 3: Craft <span class="manicule" aria-hidden="true">☞</span></a>
+      </nav>
+    </div>
+  </div>
+</Base>

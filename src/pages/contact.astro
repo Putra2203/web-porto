@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import ColourBar from '../components/ColourBar.astro';
+import CouponForm from '../components/CouponForm.astro';
+import CropMarks from '../components/CropMarks.astro';
+import Cutline from '../components/Cutline.astro';
+import FolioHeader from '../components/FolioHeader.astro';
+import HalftoneCanvas from '../components/HalftoneCanvas.astro';
+import { PROFILE } from '../data/profile';
+---
+
+<Base
+  title={`Cut and Paste · Contact. ${PROFILE.masthead}`}
+  currentPath="/contact/"
+  pageLabel="Page 5 · Cut & paste"
+  patchClass="patch--cm"
+>
+  <div data-taxi-view data-path="/contact/" data-page="Page 5 · Cut & paste" data-patch="patch--cm">
+    <!-- Cutline triggers 3D WebGL2 Metallic Scissors Snip transition on scroll! -->
+    <Cutline label="Scissors cut along line · Page 5 · Contact" />
+    <ColourBar currentPath="/contact/" />
+
+    <div class="sheet page">
+      <CropMarks />
+      <FolioHeader pageLabel="Page 5 · Cut & paste" />
+
+      <div class="opener slab" data-arrive="slab" style="--plate-ink: var(--cyan);">
+        <span class="plate-tag">
+          <span class="patch patch--solid patch--cm" aria-hidden="true"></span>
+          <span class="label">Page 5 · Cyan over Magenta · Start a Conversation</span>
+        </span>
+        <h1 class="hed-1" data-fit="2">Cut a project brief out of this paper</h1>
+        <p class="dek">
+          Before keyboards, editors pasted notes together with blades and glue. Pick up the 3D steel scissors below to clip a note straight to Erdin — or fill in the dashed coupon underneath.
+        </p>
+      </div>
+
+      <section class="band">
+        <div class="span-4" style="display:grid;gap:var(--space-2);">
+          <HalftoneCanvas
+            name="cut"
+            variant="hero"
+            alt="A pair of steel editor's scissors lying open along a dashed cut line."
+            caption="Available for full-stack roles, technical partnerships, and ambitious Next.js / Laravel builds."
+          />
+        </div>
+        <aside class="span-2 ruled word" aria-label="Direct contact channels">
+          <dl>
+            <dt>Electronic Mail</dt>
+            <dd><a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a></dd>
+            <dt>LinkedIn</dt>
+            <dd>
+              <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
+                {PROFILE.linkedinHandle} ↗
+              </a>
+            </dd>
+            <dt>Location</dt>
+            <dd>{PROFILE.location} (Remote &amp; Jakarta/Depok)</dd>
+          </dl>
+          <HalftoneCanvas
+            name="paste"
+            duo="cyan"
+            pitch={4}
+            loop={7}
+            variant="small"
+            alt="A word lifted out of one paragraph along an arc and pasted into another."
+            caption="Clip a word, drop it on the note."
+          />
+        </aside>
+      </section>
+
+      <!-- Shortcut Key Figures Band -->
+      <section class="band band--figures" aria-label="Keyboard shortcuts">
+        <div class="span-2 figure-stat"><span class="numeral figure-stat__val">X</span><span class="label figure-stat__lbl">Cut</span></div>
+        <div class="span-1 figure-stat ruled"><span class="numeral figure-stat__val">C</span><span class="label figure-stat__lbl">Copy</span></div>
+        <div class="span-1 figure-stat ruled"><span class="numeral figure-stat__val">V</span><span class="label figure-stat__lbl">Paste</span></div>
+        <div class="span-2 figure-stat ruled"><span class="numeral figure-stat__val">Z</span><span class="label figure-stat__lbl">Undo</span></div>
+      </section>
+
+      <!-- INTERACTIVE CUT & PASTE 3D SCISSORS BRIEF BUILDER -->
+      <section class="band cut" aria-label="The desk: take the scissors" data-cut>
+        <div class="span-all" style="display:grid;gap:var(--space-2);">
+          <h2 class="label">The Desk · Take the scissors (3D WebGL cursor)</h2>
+          <p class="agate" style="color:var(--ink-soft);">
+            Move your mouse over the left sheet to pick up the 3D steel scissors. Press and drag along a line to snip words out — or tap any single word. Click a slip on the note (or its hole) to put it back.
+          </p>
+
+          <div class="cut__board">
+            <div class="cut__sheet" data-cut-sheet tabindex="0" aria-label="Clippings from this portfolio. Click or drag to cut words out.">
+              {
+                PROFILE.clippings.map((group) => (
+                  <div>
+                    <p class="label" style="color:var(--ink-soft);margin-bottom:0.3rem;">{group.heading}</p>
+                    <p class="cut__text" data-cut-line={group.heading} style="font-size:1.15rem;line-height:1.65;">
+                      {group.text}
+                    </p>
+                  </div>
+                ))
+              }
+            </div>
+
+            <div class="cut__note">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+                <span class="label">The Note · To {PROFILE.email}</span>
+                <button type="button" class="button button--ghost" data-cut-reset disabled style="min-height:2rem;padding:0.25rem 0.65rem;">
+                  Start again
+                </button>
+              </div>
+
+              <div class="cut__slips" data-cut-note>
+                <span class="agate" data-cut-empty style="color:var(--ink-soft);">
+                  Cut a word on the left and it flies here.
+                </span>
+              </div>
+
+              <div class="cut__actions">
+                <button type="button" class="button" data-cut-send disabled>
+                  Send the note <span class="manicule" aria-hidden="true">☞</span>
+                </button>
+                <button type="button" class="button button--ghost" data-cut-copy disabled>
+                  Copy text
+                </button>
+                <span class="stamp" data-cut-stamp hidden style="font-size:1rem;">SENT</span>
+              </div>
+
+              <p class="agate" data-cut-said aria-live="polite" style="color:var(--ink-soft);">
+                Nothing is cut yet.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLASSIC COUPON CONTACT FORM -->
+      <section class="band" aria-label="Direct message coupon">
+        <div class="span-4">
+          <CouponForm idPrefix="contact" />
+        </div>
+        <div class="span-2 ruled" style="display:grid;gap:var(--space-2);align-content:start;">
+          <p class="label">What the keys would be</p>
+          <pre class="desk__code">Cut    Ctrl / ⌘ + X
+Copy   Ctrl / ⌘ + C
+Paste  Ctrl / ⌘ + V</pre>
+          <p class="agate" style="color:var(--ink-soft);">
+            Both the Cut &amp; Paste Note and the Coupon work 100% statically — copying your text to clipboard and pre-filling your default mail client.
+          </p>
+        </div>
+      </section>
+
+      <nav class="page-nav agate" aria-label="Other pages">
+        <a href="/career/"><span class="manicule" aria-hidden="true">☜</span> Page 4: Career</a>
+        <a href="/puzzles/">Back page: Puzzles <span class="manicule" aria-hidden="true">☞</span></a>
+      </nav>
+    </div>
+  </div>
+</Base>

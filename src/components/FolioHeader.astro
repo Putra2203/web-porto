@@ -1,0 +1,15 @@
+---
+import { PROFILE } from '../data/profile';
+
+interface Props {
+  pageLabel: string;
+}
+
+const { pageLabel } = Astro.props;
+---
+
+<header class="folio">
+  <a href="/" class="folio__name">{PROFILE.masthead}</a>
+  <span class="agate folio__where">{pageLabel}</span>
+  <a href="/" class="agate"><span class="manicule" aria-hidden="true">☜</span> Front page</a>
+</header>

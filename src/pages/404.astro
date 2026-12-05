@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import { ROLL_PAGES } from '../data/pages';
+import { PROFILE } from '../data/profile';
+---
+
+<Base
+  title={`This page was spiked · 404. ${PROFILE.masthead}`}
+  currentPath="/404"
+  pageLabel="404 · Spiked"
+  patchClass="patch--m"
+  disablePressCover={true}
+>
+  <div data-taxi-view data-path="/404" data-page="404 · Spiked" data-patch="patch--m">
+    <section class="spike" data-spike aria-label="404 — Spiked copy">
+      <header class="spike__head">
+        <span class="label" style="color:var(--magenta);">404 · Off the press</span>
+        <h1 class="hed-1">This page was spiked.</h1>
+        <p class="dek" style="color:rgba(236,231,222,0.82);">
+          What does not make the edition lands around the editor’s steel spike. Pick a crumpled ball up and throw it, or tap one to smooth it out and read it.
+        </p>
+        <div style="margin-top:0.5rem;">
+          <a href="/" class="button" data-taxi-ignore style="background:#eeeae3;color:#2d2926;border-color:#eeeae3;">
+            <span class="manicule" aria-hidden="true">☜</span> Return to front page
+          </a>
+        </div>
+      </header>
+
+      <p class="agate spike__how">
+        Drag any crumpled ball to toss it · Tap a ball to flatten &amp; read
+      </p>
+
+      <!-- Floating Read Card when a ball is smoothed out -->
+      <div class="spike__read" data-spike-read hidden>
+        <span class="label" data-spike-page></span>
+        <a href="/" class="hed-3 spike__hed" data-spike-link data-taxi-ignore>Read page</a>
+        <button type="button" class="button button--ghost" data-spike-back style="min-height:2rem;padding:0.25rem 0.75rem;">
+          Crumple it back
+        </button>
+      </div>
+
+      <!-- Accessible & Motion-Off Halftone Fallback Basket -->
+      <div class="basket" data-basket>
+        {
+          ROLL_PAGES.map((p, i) => (
+            <article class="coupon" data-spiked data-page={p.pageLabel} style="background:var(--paper);color:var(--ink);">
+              <button
+                type="button"
+                class="basket__ball"
+                style="width:100%;border:0;background:transparent;padding:0;cursor:pointer;"
+                aria-label={`Smooth out ${p.pageLabel}`}
+              >
+                <span class="halftone halftone--card">
+                  <canvas data-halftone="spiked" data-seed={i + 1} role="img" aria-label={`Crumpled sheet of ${p.pageLabel}`} />
+                </span>
+              </button>
+              <div class="basket__line" style="margin-top:0.75rem;">
+                <p class="label">{p.pageLabel}</p>
+                <p class="basket__hed hed-3">
+                  <a href={p.path} data-taxi-ignore>{p.headline}</a>
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Base>

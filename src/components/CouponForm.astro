@@ -1,0 +1,43 @@
+---
+import { PROFILE } from '../data/profile';
+
+interface Props {
+  heading?: string;
+  subtitle?: string;
+  idPrefix?: string;
+}
+
+const {
+  heading = 'LETTER TO THE ENGINEER',
+  subtitle = `Write a short note below. Submitting copies your message, stamps it sent, and prepares a pre-filled email to ${PROFILE.email}.`,
+  idPrefix = 'coupon',
+} = Astro.props;
+---
+
+<div class="coupon">
+  <p class="label" style="margin-bottom: 0.35rem;">{heading}</p>
+  <p class="agate" style="color: var(--ink-soft); margin-bottom: 1rem;">{subtitle}</p>
+  <form class="coupon__form" data-coupon-form novalidate>
+    <div class="field">
+      <label class="label" for={`${idPrefix}-name`}>Your name / company</label>
+      <input id={`${idPrefix}-name`} name="name" type="text" autocomplete="name" placeholder="Jane Doe · Product Studio" />
+    </div>
+    <div class="field">
+      <label class="label" for={`${idPrefix}-msg`}>Message or project brief</label>
+      <textarea
+        id={`${idPrefix}-msg`}
+        name="message"
+        rows="3"
+        placeholder="Tell Erdin about your Next.js, Laravel, or full-stack role or project..."
+      />
+      <p class="field__error" data-coupon-error hidden></p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+      <button type="submit" class="button">Send the copy <span class="manicule" aria-hidden="true">☞</span></button>
+      <a class="button button--ghost" data-coupon-mailto href={`mailto:${PROFILE.email}`} hidden>
+        Open Mail App <span class="manicule" aria-hidden="true">☞</span>
+      </a>
+      <span class="stamp" data-coupon-stamp hidden>SENT · COPIED</span>
+    </div>
+  </form>
+</div>

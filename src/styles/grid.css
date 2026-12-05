@@ -1,0 +1,250 @@
+/* ==========================================================================
+   BROADSHEET GRID, RULES, FOLD SEPARATOR & CUTLINE
+   ========================================================================== */
+
+[data-taxi] {
+  position: relative;
+}
+
+[data-taxi-view] {
+  background: var(--paper);
+  position: relative;
+}
+
+.sheet {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 0 var(--margin) var(--space-4);
+  position: relative;
+  background: var(--paper);
+}
+
+.band {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--space-3) var(--gutter);
+  padding-block: var(--space-3);
+  position: relative;
+}
+
+.span-all {
+  grid-column: 1 / -1;
+}
+
+.span-4 {
+  grid-column: span 4;
+}
+
+.span-3 {
+  grid-column: span 3;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.span-1 {
+  grid-column: span 1;
+}
+
+@media (width <= 1199px) {
+  .span-4 {
+    grid-column: 1 / -1;
+  }
+  .span-3 {
+    grid-column: span 2;
+  }
+  .berliner-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width <= 767px) {
+  .span-4,
+  .span-3,
+  .span-2,
+  .span-1 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Column Rules */
+.ruled {
+  position: relative;
+}
+
+@media (width >= 768px) {
+  .ruled::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--gutter) * -0.5);
+    width: 1px;
+    background: var(--rule);
+  }
+}
+
+/* Horizontal Rules */
+hr {
+  border: 0;
+  margin: 0;
+  transform-origin: 0 center;
+}
+
+.rule-section {
+  height: 7px;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin-block: var(--space-2);
+}
+
+.rule-cutoff {
+  height: 1px;
+  background: var(--ink);
+  margin-block: var(--space-2);
+}
+
+.rule-thin {
+  height: 1px;
+  background: var(--rule);
+  margin-block: var(--space-2);
+}
+
+/* The Fold Crease Line */
+.fold {
+  position: relative;
+  height: 0;
+  border-top: 1px dashed var(--rule);
+  margin-block: var(--space-3);
+}
+
+.fold::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--margin) * -1);
+  right: calc(var(--margin) * -1);
+  top: -8px;
+  height: 16px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--ink) 7%, transparent) 50%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.fold__mark {
+  right: 0;
+  padding: 0 var(--space-2);
+  background: var(--paper);
+  color: var(--ink-soft);
+  position: absolute;
+  top: 0;
+  translate: 0 -50%;
+  font-family: var(--font-agate);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Cutline between pages on One Continuous Roll */
+.cutline {
+  position: relative;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 1440px;
+  padding: var(--space-4) var(--margin) var(--space-2);
+  color: var(--ink);
+  font-family: var(--font-agate);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-inline: auto;
+  font-weight: 700;
+  display: flex;
+}
+
+.cutline__rule {
+  flex: 1 1 auto;
+  height: 1px;
+  border-top: 1px dashed var(--rule);
+}
+
+/* First view has no top cutline; hide cutline directly after an active pressrun spacer */
+[data-taxi] > [data-taxi-view]:first-child > .cutline,
+[data-taxi] > [data-taxi-view]:first-child > [data-pressrun],
+.pressrun:not([hidden]) + .cutline {
+  display: none;
+}
+
+/* Pressrun spacer between pages (Craft->Career deck descent, Puzzles->Colophon line travel) */
+.pressrun {
+  height: 300lvh;
+  position: relative;
+}
+
+.pressrun[data-pressrun="over"] {
+  height: 200lvh;
+}
+
+.pressrun[hidden] {
+  display: none;
+}
+
+/* Press Margin (Colour Bar + Crop Marks) */
+.press-margin {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--space-2) var(--margin) 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  position: relative;
+}
+
+/* Coupon Box */
+.coupon {
+  position: relative;
+  border: 1.5px dashed var(--ink);
+  padding: var(--space-3);
+  background: color-mix(in srgb, var(--paper-shade) 45%, var(--paper));
+}
+
+.coupon::before {
+  content: "✂";
+  top: 0;
+  left: var(--space-3);
+  background: var(--paper);
+  padding-inline: 0.35em;
+  font-size: 1.125rem;
+  line-height: 1;
+  position: absolute;
+  translate: 0 -55%;
+}
+
+/* Lattice Overlay (Debug Grid toggle in Proof Sheet) */
+html[data-lattice] .sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0 var(--margin);
+  pointer-events: none;
+  z-index: 8;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      color-mix(in srgb, var(--cyan) 14%, transparent) 0,
+      color-mix(in srgb, var(--cyan) 14%, transparent) calc((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols)),
+      transparent calc((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols)),
+      transparent calc((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols) + var(--gutter))
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--magenta) 22%, transparent) 0 1px,
+      transparent 1px var(--module)
+    );
+}

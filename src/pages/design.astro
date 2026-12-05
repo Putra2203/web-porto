@@ -1,0 +1,313 @@
+---
+import Base from '../layouts/Base.astro';
+import ColourBar from '../components/ColourBar.astro';
+import CouponForm from '../components/CouponForm.astro';
+import CropMarks from '../components/CropMarks.astro';
+import FolioHeader from '../components/FolioHeader.astro';
+import HalftoneCanvas from '../components/HalftoneCanvas.astro';
+import { PROFILE } from '../data/profile';
+
+const SWATCHES = [
+  { name: 'Paper', css: 'var(--paper)', day: '#eeeae3', night: '#252628', note: 'The ground' },
+  { name: 'Paper shade', css: 'var(--paper-shade)', day: '#e1dcd3', night: '#303134', note: 'Boxes, crease, pressed' },
+  { name: 'Ink', css: 'var(--ink)', day: '#2d2926', night: '#e0dcd3', note: 'Primary text & rules' },
+  { name: 'Ink soft', css: 'var(--ink-soft)', day: '#58544e', night: '#a9a59d', note: 'Secondary text & halftone' },
+  { name: 'Rule', css: 'var(--rule)', day: '#92908b', night: '#5c5b58', note: 'Column hairlines (1px)' },
+  { name: 'Cyan', css: 'var(--cyan)', day: '#2295b7', night: '#62bddb', note: 'Links, focus, blue pencil' },
+  { name: 'Magenta', css: 'var(--magenta)', day: '#c45f86', night: '#e791ad', note: 'Proofreader marks & errors' },
+  { name: 'Yellow', css: 'var(--yellow)', day: '#d4c14f', night: '#e4d265', note: 'Selection & lead strips' },
+];
+---
+
+<Base
+  title={`Proof sheet · Design System. ${PROFILE.masthead}`}
+  currentPath="/design/"
+  pageLabel="Proof sheet"
+  patchClass="patch--cmy"
+  disablePressCover={true}
+>
+  <div data-taxi-view data-path="/design/" data-page="Proof sheet" data-patch="patch--cmy">
+    <ColourBar currentPath="/design/" allSolid={true} />
+
+    <div class="sheet page">
+      <CropMarks />
+      <FolioHeader pageLabel="Proof sheet · Design & Motion Lab" />
+
+      <div class="opener">
+        <span class="plate-tag">
+          <span class="patch patch--solid patch--cmy" aria-hidden="true"></span>
+          <span class="label">{PROFILE.masthead} · Design &amp; Motion Proof Sheet</span>
+        </span>
+        <h1 class="bill" data-fit="1">Proof sheet</h1>
+        <p class="dek">
+          Every colour, typeface, grid rule, printer’s mark, halftone dot screen, and motion study powering this portfolio — live and interactive. Open <strong>Proofer</strong> at the bottom right to tweak live tokens across the whole site.
+        </p>
+      </div>
+
+      <!-- 1. COLOUR & OVERPRINT -->
+      <section class="band" aria-label="Colour system">
+        <div class="span-all" style="display:grid;gap:var(--space-2);">
+          <h2 class="label">1 · Colour: four inks and paper</h2>
+          <div class="swatch-grid">
+            {
+              SWATCHES.map((s) => (
+                <div class="swatch">
+                  <div class="swatch__chip" style={`background:${s.css};`} />
+                  <div class="swatch__info agate">
+                    <b>{s.name}</b>
+                    <span style="color:var(--ink-soft);">Day {s.day} · Night {s.night}</span>
+                    <span>{s.note}</span>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;margin-top:var(--space-2);">
+            <div class="overprint-demo" aria-label="CMY overprint blend demonstration">
+              <div class="plate plate--c"></div>
+              <div class="plate plate--m"></div>
+              <div class="plate plate--y"></div>
+            </div>
+            <div style="max-width:30rem;display:grid;gap:0.4rem;">
+              <h3 class="hed-3">Overprints are made, not picked</h3>
+              <p>
+                Three plates overlapped via <code>mix-blend-mode: var(--overprint)</code> (<code>multiply</code> in Day edition, <code>screen</code> in Night edition). Green, red, and deep violet emerge naturally from overlapping inks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rule-section" />
+
+      <!-- 2. TYPOGRAPHY & COPYFITTING -->
+      <section class="band" aria-label="Typography scale">
+        <div class="span-all" style="display:grid;gap:var(--space-2);">
+          <h2 class="label">2 · Type: open-source editorial voices &amp; copyfitting</h2>
+          <div class="scale">
+            <div class="scale__row">
+              <span class="agate"><b>Masthead</b><br />Playfair Display · 56% crease</span>
+              <span class="masthead" style="font-size:clamp(2.5rem, 6vw, 4.75rem);justify-self:start;">
+                <span class="masthead__half masthead__half--top">{PROFILE.masthead}</span>
+                <span class="masthead__half masthead__half--low" aria-hidden="true">{PROFILE.masthead}</span>
+              </span>
+            </div>
+            <div class="scale__row">
+              <span class="agate"><b>Banner / Hed 1</b><br />Instrument Serif · fitted</span>
+              <div>
+                <p class="hed-1" data-fit="1">Full-stack systems, built to run daily</p>
+                <p class="agate" data-fit-readout style="color:var(--ink-soft);margin-top:0.25rem;"></p>
+              </div>
+            </div>
+            <div class="scale__row">
+              <span class="agate"><b>Dek</b><br />Newsreader Italic</span>
+              <p class="dek">Multi-storefront marketplaces, analytics, and warehouse audit platforms.</p>
+            </div>
+            <div class="scale__row">
+              <span class="agate"><b>Body</b><br />Newsreader · oldstyle nums</span>
+              <p>Every paragraph arrives word-by-word as a solid ink block wiped cleanly from left to right with zero layout shift.</p>
+            </div>
+            <div class="scale__row">
+              <span class="agate"><b>Agate &amp; Label</b><br />Barlow Condensed · tabular</span>
+              <p class="agate"><b>DEPOK, 2026.</b> · 0123456789 · CONTINUED ON PAGE 2 <span class="manicule">☞</span></p>
+            </div>
+            <div class="scale__row">
+              <span class="agate"><b>Marks &amp; Loader</b><br />Zero spinner</span>
+              <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+                <span class="register-wait" aria-label="CMYK registration loader">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="tk">TK</span>
+                <span class="proofmark">Check every route</span>
+                <span class="stamp" style="font-size:1rem;">PASSED FOR PRESS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rule-section" />
+
+      <!-- 3. HALFTONE DOT GAIN RAMPS -->
+      <section class="band" aria-label="Halftone dot pitch and gain">
+        <div class="span-all" style="display:grid;gap:var(--space-2);">
+          <h2 class="label">3 · Halftone screen: 45° black, 26% newsprint dot gain</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:var(--space-2);">
+            <HalftoneCanvas name="ramp" pitch={3} variant="small" alt="3px halftone ramp" caption="3px pitch · fine loupe" />
+            <HalftoneCanvas name="ramp" pitch={6} variant="small" alt="6px halftone ramp with dot gain" caption="6px pitch · with 26% dot gain" />
+            <HalftoneCanvas name="ramp" pitch={6} gain="off" variant="small" alt="6px linear halftone ramp" caption="6px pitch · without dot gain (linear)" />
+            <HalftoneCanvas name="ramp" pitch={10} variant="small" alt="10px coarse halftone ramp" caption="10px pitch · coarse poster screen" />
+          </div>
+        </div>
+      </section>
+
+      <hr class="rule-section" />
+
+      <!-- 4. ALL 9 CLICKABLE MOTION STUDIES -->
+      <section class="band" aria-label="Motion studies">
+        <div class="span-all" style="display:grid;gap:var(--space-2);">
+          <h2 class="label">4 · Motion: only paper moves (click any card to play)</h2>
+          <div class="move-grid">
+            <button type="button" class="move-card" data-move="settle">
+              <div class="move__stage"><div class="move__sheet">A1</div></div>
+              <span class="label">Settle · 700ms</span>
+              <span class="agate" style="color:var(--ink-soft);">A sheet drops in and overshoots gently.</span>
+            </button>
+
+            <button type="button" class="move-card" data-move="slide">
+              <div class="move__stage"><div class="move__sheet">P2</div></div>
+              <span class="label">Slide · 320ms</span>
+              <span class="agate" style="color:var(--ink-soft);">Pulled straight from a stack.</span>
+            </button>
+
+            <button type="button" class="move-card" data-move="lift">
+              <div class="move__stage"><div class="move__sheet">P3</div></div>
+              <span class="label">Lift · 320ms</span>
+              <span class="agate" style="color:var(--ink-soft);">A corner tipped in perspective.</span>
+            </button>
+
+            <button type="button" class="move-card" data-move="ink">
+              <div class="move__stage"><div class="move__sheet"><span>INK</span></div></div>
+              <span class="label">Ink · 180ms</span>
+              <span class="agate" style="color:var(--ink-soft);">The only thing that fades.</span>
+            </button>
+
+            <button type="button" class="move-card" data-move="run">
+              <div class="move__stage">
+                <div class="move__web">
+                  <div class="move__copy">FOLD</div>
+                  <div class="move__copy">WORKS</div>
+                  <div class="move__copy">CRAFT</div>
+                  <div class="move__copy">CAREER</div>
+                  <div class="move__copy">FOLD</div>
+                </div>
+              </div>
+              <span class="label">Run to a stop · 3.6s</span>
+              <span class="agate" style="color:var(--ink-soft);">Press decelerates until final copy stops.</span>
+            </button>
+
+            <button type="button" class="move-card" data-move="impression">
+              <div class="move__stage">
+                <div class="move__plate" style="border-color:var(--cyan);color:var(--cyan);">E</div>
+                <div class="move__plate" style="border-color:var(--magenta);color:var(--magenta);">E</div>
+                <div class="move__plate" style="border-color:var(--yellow);color:var(--yellow);">E</div>
+                <div class="move__plate" style="border-color:var(--ink);color:var(--ink);">E</div>
+              </div>
+              <span class="label">Impression · 4 plates</span>
+              <span class="agate" style="color:var(--ink-soft);">C, M, Y, K print and pull into register.</span>
+            </button>
+
+            <button type="button" class="move-card" data-move="splice">
+              <div class="move__stage">
+                <div class="move__web">
+                  <div class="move__copy">REEL A</div>
+                  <div class="move__copy" style="border-top:4px solid var(--cyan);">REEL B</div>
+                </div>
+              </div>
+              <span class="label">Splice · Web join</span>
+              <span class="agate" style="color:var(--ink-soft);">New reel pasted mid-run without stopping.</span>
+            </button>
+
+            <button type="button" class="move-card" data-move="delivery">
+              <div class="move__stage" style="display:flex;gap:6px;">
+                <div class="move__copy">1</div>
+                <div class="move__copy">2</div>
+                <div class="move__copy">3</div>
+              </div>
+              <span class="label">Delivery · Staggered</span>
+              <span class="agate" style="color:var(--ink-soft);">Finished copies slide off in sequence.</span>
+            </button>
+
+            <button type="button" class="move-card" data-move="inkup">
+              <div class="move__stage">
+                <div class="move__proof hed-2">Proof</div>
+              </div>
+              <span class="label">Running up to colour</span>
+              <span class="agate" style="color:var(--ink-soft);">Three stepped ink passes (0.12 → 0.4 → 1).</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rule-section" />
+
+      <!-- 5. HOW IT IS PRINTED — LIVE REPLAY DEMOS -->
+      <section id="printed" class="band" aria-label="How it is printed">
+        <div class="span-3" data-how style="display:grid;gap:var(--space-2);align-content:start;">
+          <span class="label">Text · Stamped a word at a time</span>
+          <p data-stamp-demo style="font-size:1.15rem;line-height:1.5;">
+            Each word enters as a solid block of cyan, magenta, yellow, or black ink, pressed briefly like metal type and wiped open from the left to leave the word untouched.
+          </p>
+          <div>
+            <button type="button" class="button button--ghost" data-print-again>
+              Stamp this again <span class="manicule" aria-hidden="true">☞</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="span-3 ruled" data-how style="display:grid;gap:var(--space-2);align-content:start;">
+          <span class="label">Headlines · Three passes into register</span>
+          <h3 class="hed-1">Erdin Purwa Putra</h3>
+          <p class="agate" style="color:var(--ink-soft);">
+            Cyan steps in first, magenta opposite, then black — snapping to exact zero offset.
+          </p>
+          <div>
+            <button type="button" class="button button--ghost" data-print-again>
+              Print this again <span class="manicule" aria-hidden="true">☞</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="span-4">
+          <CouponForm heading="COUPON COMPONENT DEMO" idPrefix="proof" />
+        </div>
+        <div class="span-2 ruled" style="display:grid;gap:var(--space-2);align-content:start;">
+          <span class="label">Quick Test Links</span>
+          <ul class="index">
+            <li><a href="/?intro" data-taxi-ignore>Replay full Press Intro</a><span>WebGL</span></li>
+            <li><a href="/?intro=folded" data-taxi-ignore>Intro (cut &amp; folded end)</a><span>WebGL</span></li>
+            <li><a href="/?fold=plain" data-taxi-ignore>Plain 24-seg Fold mode</a><span>WebGL</span></li>
+            <li><a href="/puzzles/" data-taxi-ignore>3D Metal Type Stone</a><span>4× MSAA</span></li>
+            <li><a href="/404.html" data-taxi-ignore>404 Crumpled Balls</a><span>Physics</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- Floating Live Proofer Panel -->
+    <details class="proofer" data-proofer open>
+      <summary>Proofer · Live Settings</summary>
+      <div class="proofer__grid">
+        <label class="proofer__row">
+          <span>Edition</span>
+          <select data-proof="edition">
+            <option value="">Follow OS</option>
+            <option value="day">Day (multiply)</option>
+            <option value="night">Night (screen)</option>
+          </select>
+        </label>
+        <label class="proofer__row">
+          <span>Show grid lattice</span>
+          <input type="checkbox" data-proof="lattice" />
+        </label>
+        <label class="proofer__row">
+          <span>Dot pitch (<span data-proof-out="pitch">6px</span>)</span>
+          <input type="range" min="3" max="10" step="1" value="6" data-proof="pitch" />
+        </label>
+        <label class="proofer__row">
+          <span>Page change style</span>
+          <select data-proof="turnstyle">
+            <option value="">Facing the paper</option>
+            <option value="line">Along the press line</option>
+          </select>
+        </label>
+        <label class="proofer__row">
+          <span>Turn length (<span data-proof-out="turn">1300ms</span>)</span>
+          <input type="range" min="600" max="2400" step="100" value="1300" data-proof="turn" />
+        </label>
+      </div>
+    </details>
+  </div>
+</Base>

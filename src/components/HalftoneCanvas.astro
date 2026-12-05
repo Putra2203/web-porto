@@ -1,0 +1,52 @@
+---
+interface Props {
+  name: string;
+  alt: string;
+  caption?: string;
+  variant?: 'hero' | 'card' | 'small' | 'project';
+  duo?: 'cyan' | 'magenta' | 'yellow';
+  pitch?: number;
+  loop?: number;
+  gain?: 'on' | 'off';
+  hybrid?: 'marketplace' | 'umrah' | 'wimas' | 'tiktok' | 'retail' | 'rmo';
+  image?: string;
+  openProjectId?: string;
+}
+
+const {
+  name,
+  alt,
+  caption,
+  variant = 'card',
+  duo,
+  pitch,
+  loop,
+  gain,
+  hybrid,
+  image,
+  openProjectId,
+} = Astro.props;
+---
+
+<figure>
+  <span
+    class={`halftone halftone--${variant}`}
+    data-open-project={openProjectId}
+    role={openProjectId ? 'button' : undefined}
+    tabindex={openProjectId ? 0 : undefined}
+    aria-label={openProjectId ? `Inspect full-color view of ${alt}` : undefined}
+  >
+    <canvas
+      data-halftone={name}
+      data-duo={duo}
+      data-pitch={pitch}
+      data-loop={loop}
+      data-gain={gain === 'off' ? 'off' : undefined}
+      data-hybrid={hybrid}
+      data-image={image}
+      role="img"
+      aria-label={alt}
+    />
+  </span>
+  {caption && <figcaption class="caption">{caption}</figcaption>}
+</figure>

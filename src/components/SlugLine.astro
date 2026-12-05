@@ -1,0 +1,112 @@
+---
+import { ROLL_PAGES } from '../data/pages';
+import { PROFILE } from '../data/profile';
+
+interface Props {
+  currentPath?: string;
+  pageLabel?: string;
+  patchClass?: string;
+}
+
+const {
+  currentPath = '/',
+  pageLabel = 'Page 1 · Fold',
+  patchClass = 'patch--k',
+} = Astro.props;
+
+const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const active = norm(currentPath);
+---
+
+<footer class="slug" aria-label="Paper navigation and switches">
+  <!-- 5-Layer Staggered Contents Drawer -->
+  <div class="contents" data-contents>
+    <div class="contents__sheet" data-lenis-prevent>
+      <div class="contents__in">
+        <div class="contents__head">
+          <span class="label">In this edition · {PROFILE.fullName}</span>
+          <span class="agate">Edition {PROFILE.edition} · <a href="/design/" data-taxi-ignore>Proof sheet ☞</a></span>
+        </div>
+        <ol class="contents__list">
+          {
+            ROLL_PAGES.map((page, i) => {
+              const isCur = norm(page.path) === active;
+              return (
+                <li style={`--i: ${i};`}>
+                  <a href={page.path} aria-current={isCur ? 'page' : undefined}>
+                    <span class={`patch patch--solid ${page.patchClass}`} aria-hidden="true" />
+                    <span class="contents__mask">
+                      <span class="contents__move contents__no">
+                        {page.index < 5 ? `Page ${page.index + 1}` : page.index === 5 ? 'Back' : 'Last'}
+                      </span>
+                    </span>
+                    <span class="contents__mask">
+                      <span class="contents__move contents__word">{page.label}</span>
+                    </span>
+                    <span class="contents__mask">
+                      <span class="contents__move contents__hed">{page.headline}</span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ol>
+        <div class="contents__tools">
+          <button type="button" data-press-view>
+            <svg class="slug__icon" viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="1.25" y="1.75" width="13.5" height="3.5" rx="1.75" />
+              <path d="M3.5 5.25v9h9v-9M6 8.75h4M6 11.25h4" />
+            </svg>
+            <b>Press</b>
+          </button>
+          <button type="button" data-switch="motion" aria-pressed="true">Motion <b>on</b></button>
+          <button type="button" data-switch="edition" aria-pressed="false">Day</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left controls -->
+  <div class="slug__left">
+    <a href="/" class="slug__home" aria-label="To the front page">{PROFILE.masthead}</a>
+    <button
+      type="button"
+      class="slug__page"
+      data-contents-toggle
+      aria-expanded="false"
+      aria-label={`Contents. Now reading: ${pageLabel}`}
+    >
+      <span class={`patch patch--solid ${patchClass}`} data-slug-patch aria-hidden="true"></span>
+      <b>Contents</b>
+      <span data-slug-page>{pageLabel}</span>
+      <span class="slug__sign" aria-hidden="true"></span>
+    </button>
+    <div class="slug__progress" aria-live="off">
+      <div class="slug__scale" aria-hidden="true"></div>
+      <span data-slug-where>Above the fold</span>
+    </div>
+  </div>
+
+  <!-- Right switches -->
+  <div class="slug__right">
+    <button
+      type="button"
+      data-press-view
+      aria-label="Step back and see the whole paper on the press"
+      title="Step back and see the whole paper on the press"
+    >
+      <svg class="slug__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <rect x="1.25" y="1.75" width="13.5" height="3.5" rx="1.75" />
+        <path d="M3.5 5.25v9h9v-9M6 8.75h4M6 11.25h4" />
+      </svg>
+      <span class="slug__label"><b>Press</b><span class="slug__more"> view</span></span>
+    </button>
+    <button type="button" data-switch="motion" aria-pressed="true">
+      <span class="slug__label">Motion <b>on</b></span>
+    </button>
+    <button type="button" data-switch="edition" aria-pressed="false">
+      <span class="slug__label"><b>Day</b><span class="slug__more"> edition</span></span>
+    </button>
+  </div>
+</footer>

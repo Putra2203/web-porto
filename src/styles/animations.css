@@ -1,0 +1,897 @@
+/* ==========================================================================
+   ANIMATIONS — All 19 Keyframes, WebGL Canvas Layers, Scroll & Micro-FX
+   ========================================================================== */
+
+/* 1. Registration Loader & Plate Drift */
+@keyframes register {
+  0% { translate: var(--dx) var(--dy); }
+  70%, 100% { translate: 0px; }
+}
+
+@keyframes press-cover {
+  100% { opacity: 0; }
+}
+
+@keyframes press-mark {
+  100% { visibility: visible; }
+}
+
+@keyframes press-register {
+  0% { background-position: 12px 12px, 3px 9px, 19px 17px, 14px 22px; }
+  100% { background-position: 12px 12px; }
+}
+
+/* 2. SVG Blue Pencil Stroke */
+@keyframes pencil-draw {
+  0% { stroke-dashoffset: 1px; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* 3. Metal Lead Strip Slide */
+@keyframes lead-in {
+  0% { translate: -101%; }
+}
+
+/* 4. Press View Overlay */
+@keyframes pressview-in {
+  0% { opacity: 0; }
+}
+
+@keyframes pressview-out {
+  100% { opacity: 0; }
+}
+
+/* 5. Passed for Press / Sent Rubber Stamp */
+@keyframes passed-for-press {
+  0% { visibility: hidden; scale: 1.7; }
+  1% { visibility: visible; scale: 1.7; }
+  100% { scale: 1; }
+}
+
+/* 6. Spot the Typo Feedback */
+@keyframes typo-written {
+  0% { clip-path: inset(0px 100% 0px 0px); }
+  100% { clip-path: inset(0px -2px 0px 0px); }
+}
+
+@keyframes typo-miss {
+  0% {
+    color: var(--magenta-ink);
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--magenta-ink);
+    text-decoration-thickness: 2px;
+  }
+  100% { color: inherit; }
+}
+
+/* 7. 3D Metal Type Stone FLIP Reveal */
+@keyframes stone-open {
+  0% { clip-path: inset(var(--from-top, 30%) var(--from-right, 30%) var(--from-bottom, 30%) var(--from-left, 30%)); }
+  100% { clip-path: inset(0px); }
+}
+
+/* 8. 404 Spike Scene & Read Card */
+@keyframes spike-in {
+  0% { opacity: 0; }
+}
+
+@keyframes spike-read {
+  0% { transform: translateY(calc(100% + var(--space-4))); }
+}
+
+/* 9. Word-by-Word Tinta Stamping & Decorative Arrivals */
+@keyframes stamp-word {
+  0%, 42% {
+    background-size: 0% 100%;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  100% {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes stamp-block {
+  0% {
+    clip-path: inset(0px);
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+    transform: scale(1.16, 1.5);
+  }
+  18% {
+    clip-path: inset(0px);
+    transform: none;
+  }
+  42% {
+    clip-path: inset(0px);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+    transform: none;
+  }
+  100% {
+    clip-path: inset(0px 0px 0px 100%);
+    transform: none;
+  }
+}
+
+@keyframes slab-block {
+  0% {
+    clip-path: inset(0px);
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+    transform: scale(1.02, 1.12);
+  }
+  14% {
+    clip-path: inset(0px);
+    transform: none;
+  }
+  40% {
+    clip-path: inset(0px);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+    transform: none;
+  }
+  100% {
+    clip-path: inset(0px 0px 0px 100%);
+    transform: none;
+  }
+}
+
+@keyframes piece-down {
+  0% { clip-path: inset(50%); scale: 1.2; }
+  1% { clip-path: inset(-20%); scale: 1.2; }
+  100% { clip-path: inset(-20%); scale: 1; }
+}
+
+@keyframes mark-draw {
+  0% { clip-path: inset(0px 100% 0px 0px); }
+  100% { clip-path: inset(0px); }
+}
+
+/* ==========================================================================
+   INITIAL PRESS LOADING COVER & REGISTRATION CROSSHAIR
+   ========================================================================== */
+html[data-press] body::before {
+  content: "";
+  z-index: 17;
+  pointer-events: none;
+  background: rgb(16, 15, 14);
+  animation: 1ms ease 8s 1 normal forwards running press-cover;
+  position: fixed;
+  inset: 0;
+}
+
+html[data-press=""] body::after {
+  content: "";
+  z-index: 17;
+  pointer-events: none;
+  visibility: hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%23eeeae3'/%3E%3Cpath d='M10 0v20M0 10h20' stroke='%23eeeae3'/%3E%3C/svg%3E") 12px 12px / 40px 40px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%2362bddb'/%3E%3Cpath d='M10 0v20M0 10h20' stroke='%2362bddb'/%3E%3C/svg%3E") 12px 12px / 40px 40px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%23e791ad'/%3E%3Cpath d='M10 0v20M0 10h20' stroke='%23e791ad'/%3E%3C/svg%3E") 12px 12px / 40px 40px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%23d4c14f'/%3E%3Cpath d='M10 0v20M0 10h20' stroke='%23d4c14f'/%3E%3C/svg%3E") 12px 12px / 40px 40px no-repeat;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  animation:
+    1ms ease 0.7s 1 normal forwards running press-mark,
+    2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.7s infinite alternate none running press-register,
+    1ms ease 8s 1 normal forwards running press-cover;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+}
+
+/* WebGL Canvases */
+canvas.press {
+  position: fixed;
+  inset: 0;
+  z-index: 22;
+  display: block;
+}
+
+canvas.unfold__press {
+  z-index: 20;
+}
+
+canvas.endroll__press {
+  position: fixed;
+  left: 0;
+  z-index: 21;
+}
+
+canvas.fold-sheet {
+  position: absolute;
+  left: 0;
+  z-index: 20;
+  display: block;
+}
+
+html[data-hold] {
+  scrollbar-gutter: stable;
+  overflow: hidden;
+}
+
+.sheet[data-folded] .fold ~ * {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   CONTENT PRINTING IN, WORD STAMPING & SCROLL VELOCITY SLIP
+   ========================================================================== */
+[data-unprinted] {
+  visibility: hidden;
+}
+
+[data-rule] {
+  transform: scaleX(0);
+}
+
+html[data-plating] .sheet[data-folded] .fold ~ *,
+html[data-plating] [data-unprinted] {
+  visibility: visible;
+  opacity: 1;
+}
+
+html[data-plating] [data-rule] {
+  transform: none;
+}
+
+html[data-plating] .halftone :is(canvas, img) {
+  translate: none;
+}
+
+.inking {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(currentColor, currentColor) 0 0 / 0% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: stamp-word 0.54s linear var(--at, 0s) both;
+  position: relative;
+  display: inline-block;
+}
+
+.inking::after {
+  content: "";
+  background: var(--plate, var(--ink));
+  clip-path: inset(0 0 0 100%);
+  pointer-events: none;
+  animation: stamp-block 0.54s linear var(--at, 0s);
+  position: absolute;
+  inset: 0.14em -0.08em 0.06em;
+}
+
+/* Decorative Editorial Arrivals */
+.slab {
+  position: relative;
+  --plate-ink: var(--ink);
+}
+
+.slab[data-arriving]::after {
+  content: "";
+  background: var(--plate-ink);
+  pointer-events: none;
+  animation: 0.72s linear 0s 1 normal both running slab-block;
+  position: absolute;
+  inset: 0;
+}
+
+.leadbar {
+  overflow: hidden;
+}
+
+.leadbar[data-arriving] > * {
+  animation: lead-in 0.56s var(--ease-slide) both;
+}
+
+.piece[data-arriving] {
+  animation: piece-down 0.44s var(--ease-settle) var(--at, 0s) both;
+}
+
+.marks > [data-arriving] {
+  animation: mark-draw 0.7s var(--ease-slide) var(--at, 0s) both;
+}
+
+/* Scroll Velocity CMYK Misregistration */
+:is(.banner, .hed-1, .hed-2, .hed-3, .folio__name, .bill)[data-slipping],
+[data-slipping] :is(.banner, .hed-1, .hed-2, .hed-3, .folio__name, .bill) {
+  text-shadow:
+    0 calc(var(--slip, 0) * -1px) 0 color-mix(in srgb, var(--cyan) 80%, transparent),
+    0 calc(var(--slip, 0) * 1px) 0 color-mix(in srgb, var(--magenta) 80%, transparent);
+}
+
+.halftone canvas[data-slipping],
+[data-slipping] .halftone :is(canvas, img) {
+  translate: 0 calc(var(--slip, 0) * 0.7px);
+}
+
+.halftone[data-apart] canvas {
+  filter:
+    drop-shadow(0 calc(var(--off, 0) * -5px) 0 color-mix(in srgb, var(--cyan) 70%, transparent))
+    drop-shadow(0 calc(var(--off, 0) * 5px) 0 color-mix(in srgb, var(--magenta) 70%, transparent));
+}
+
+/* Mini Card Hover Micro-Interactions */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .mini :is(.mini__word, .piece, .leadbar) {
+    transition:
+      rotate var(--t-ink) var(--ease-settle),
+      translate var(--t-ink) var(--ease-settle),
+      text-shadow var(--t-snap) linear;
+  }
+  :root:not([data-motion="off"]) .quick:hover .mini .mini__word {
+    text-shadow: -2px 0 var(--cyan), 2px 0 var(--magenta);
+  }
+  :root:not([data-motion="off"]) .quick:hover .mini--leading .leadbar:first-child {
+    translate: 0 -3px;
+  }
+  :root:not([data-motion="off"]) .quick:hover .mini--leading .leadbar:last-child {
+    translate: 0 3px;
+  }
+  :root:not([data-motion="off"]) .quick:hover .mini--cut .piece--cut {
+    translate: 0 -2px;
+    rotate: -5deg;
+  }
+  :root:not([data-motion="off"]) .quick:hover .mini--cut .piece--paste {
+    translate: 0 2px;
+    rotate: 3deg;
+  }
+}
+
+/* ==========================================================================
+   PAGE 2 — 10-STRIP 3D CSS ROLLERS & SVG MOTION BLUR
+   ========================================================================== */
+[data-taxi-view].held {
+  will-change: transform;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.reel-smear {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.reel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 16;
+  pointer-events: none;
+  opacity: 0;
+  overflow: visible;
+}
+
+.reel[data-on] {
+  opacity: 1;
+}
+
+.reel--top {
+  top: 0;
+}
+
+.reel--bottom {
+  bottom: var(--slug-height);
+}
+
+.reel[data-fast] {
+  filter: url("#reel-smear");
+}
+
+.reel__strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.reel--top .reel__strip {
+  transform-origin: 50% 100%;
+  bottom: 0;
+}
+
+.reel--bottom .reel__strip {
+  transform-origin: 50% 0;
+  top: 0;
+}
+
+.reel__pane {
+  position: absolute;
+  inset: -1px 0;
+  overflow: hidden;
+}
+
+.reel__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   PAGE 3 — MARKUP OBEY-THE-MARKS & BLUE PENCIL DESK
+   ========================================================================== */
+.pencil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.pencil path {
+  fill: none;
+  stroke: var(--pencil, var(--cyan-ink));
+  stroke-width: 2.25px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  mix-blend-mode: var(--overprint);
+}
+
+.pencil__new {
+  stroke-dasharray: 1;
+  animation: 0.26s ease-out 0s 1 normal both running pencil-draw;
+}
+
+[data-obey="caps"] {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.obey__keep {
+  white-space: nowrap;
+}
+
+.legs[data-obey-live] [data-obey] {
+  text-align: center;
+  text-indent: 0;
+  white-space: nowrap;
+  display: inline-block;
+  position: relative;
+}
+
+.legs[data-obey-live] [data-obey="italic"]:not([data-obeyed]) { font-style: normal; }
+.legs[data-obey-live] [data-obey="caps"]:not([data-obeyed]) { text-transform: none; letter-spacing: var(--obey-track, 0); }
+.legs[data-obey-live] [data-obey="bold"]:not([data-obeyed]) { font-weight: inherit; }
+.legs[data-obey-live] [data-obey="caret"]:not([data-obeyed]) { color: transparent; }
+
+.obey__mark {
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.obey__mark path {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.obey__mark .obey__dots {
+  stroke-width: 2.2px;
+  stroke-dasharray: 0.1, 5;
+}
+
+.obey__letter {
+  z-index: 2;
+  display: inline-block;
+  position: relative;
+}
+
+.obey__note {
+  color: var(--cyan-ink);
+  white-space: nowrap;
+  pointer-events: none;
+  font-size: 0.92em;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1;
+  position: absolute;
+  bottom: 78%;
+  left: 50%;
+  translate: -50%;
+}
+
+/* ==========================================================================
+   PAGE 4 — LEADING SCROLL STRIPS & INTERACTIVE DESK
+   ========================================================================== */
+.leading__lead {
+  height: var(--lead, 3px);
+  background: linear-gradient(#c9c6c0, #8e8b86 55%, #77746f);
+  animation: 0.18s ease-out 0s 1 normal both running lead-in;
+  display: block;
+  box-shadow: rgba(0, 0, 0, 0.25) 0 0 0 0.5px inset;
+}
+
+.lead__bar {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.lead__bar i {
+  background: var(--yellow);
+  position: absolute;
+  inset: 0;
+  transform: translate(-100%);
+  mix-blend-mode: var(--overprint);
+}
+
+.lead__strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lead__strip i {
+  background: var(--yellow);
+  transform: translateX(calc((clamp(0, var(--in, 0) - var(--k, 0) + 1, 1) - 1) * 100%));
+  clip-path: inset(0 0 0 calc(clamp(0, (var(--in, 0) - var(--k, 0) - 1.5) / 2.5, 1) * 100%));
+  position: absolute;
+  inset: 0;
+}
+
+/* ==========================================================================
+   TRANSITION 4->5 & PAGE 5 — 3D SCISSORS SNIP & CUT AND PASTE
+   ========================================================================== */
+.snip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 12;
+}
+
+.snip__slit {
+  position: absolute;
+  left: 0;
+  height: 3px;
+  background: var(--ink);
+  transform: translateY(-50%);
+}
+
+.snip__pair {
+  visibility: hidden;
+  filter: drop-shadow(rgba(0, 0, 0, 0.38) 0.5rem 1.1rem 0.6rem);
+  will-change: transform;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.cut__pair {
+  z-index: 30;
+  pointer-events: none;
+  filter: drop-shadow(rgba(0, 0, 0, 0.38) 0.25rem 0.6rem 0.35rem);
+  will-change: transform;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.cut [data-cut-word] {
+  cursor: pointer;
+  display: inline-block;
+  padding: 0.04em 0.14em;
+  margin-inline: -0.06em;
+  user-select: none;
+}
+
+.cut [data-cut-word][data-out] {
+  color: transparent;
+  text-shadow: none;
+  background: color-mix(in srgb, var(--ink) 28%, var(--paper-shade));
+  clip-path: polygon(
+    0.12em 6%, 31% 0, 64% 5%, calc(100% - 0.12em) 0,
+    calc(98% - 0.12em) 52%, calc(100% - 0.12em) 96%,
+    58% 100%, 27% 95%, 0.12em 100%, calc(2% + 0.12em) 48%
+  );
+  box-shadow:
+    rgba(0, 0, 0, 0.55) 0 2px 3px inset,
+    rgba(255, 255, 255, 0.12) 0 -1px inset;
+}
+
+.cut__slip {
+  background: #fbf9f4;
+  color: #2d2926;
+  rotate: var(--tilt, 0deg);
+  clip-path: polygon(
+    0 5%, 33% 0, 66% 4%, 100% 0, 99% 50%,
+    100% 96%, 60% 100%, 30% 96%, 0 100%, 1% 46%
+  );
+  cursor: pointer;
+  border: 1px solid rgba(45, 41, 38, 0.22);
+  border-radius: 0;
+  padding: 0.22em 0.42em 0.16em;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.15;
+  box-shadow:
+    rgba(0, 0, 0, 0.28) 0 1px,
+    rgba(0, 0, 0, 0.2) 0 2px 5px;
+}
+
+.cut__slip[data-flying] {
+  z-index: 31;
+  clip-path: none;
+  position: relative;
+  rotate: none;
+}
+
+/* ==========================================================================
+   PUZZLES, 3D METAL STONE & PASSED FOR PRESS STAMP
+   ========================================================================== */
+.puzzle[data-done] :is(.pgrid, .markup__sheet)::after {
+  content: "Passed for press\a " attr(data-time);
+  z-index: 4;
+  border: 4px double var(--magenta-ink);
+  background: var(--paper);
+  color: var(--magenta-ink);
+  font-family: var(--font-agate);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: pre;
+  pointer-events: none;
+  padding: 0.55rem 1.1rem 0.45rem;
+  font-size: clamp(1.125rem, 3.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: -7deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .puzzle[data-done] :is(.pgrid, .markup__sheet)::after {
+    animation: 0.22s cubic-bezier(0.2, 0.9, 0.25, 1) 0.12s 1 normal backwards running passed-for-press;
+  }
+}
+
+.typo__word ins {
+  color: var(--cyan-ink);
+  font-family: var(--font-agate);
+  white-space: nowrap;
+  font-size: 0.8125em;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  animation: 0.32s cubic-bezier(0.3, 0, 0.1, 1) 0s 1 normal both running typo-written;
+  position: absolute;
+  bottom: calc(100% - 0.22em);
+  left: 0;
+}
+
+.typo__word[data-miss] {
+  animation: 0.62s step-end 0s 1 normal none running typo-miss;
+}
+
+/* Full-screen 3D Metal Type Stone Dialog */
+.stone {
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  background: #0d0c0b;
+  color: var(--stage-ink);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+
+.stone[data-opening] {
+  animation: 0.62s cubic-bezier(0.3, 0, 0.1, 1) 0s 1 normal both running stone-open;
+}
+
+.stone__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stone__bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--margin);
+  transition: transform 0.52s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.stone:not([data-set]) .stone__bar {
+  transform: translateY(-110%);
+}
+
+.stone__leave {
+  white-space: nowrap;
+  border: 1px solid var(--stage-ink);
+  min-height: 2.5rem;
+  color: var(--stage-ink);
+  font-family: var(--font-agate);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: #0d0c0b;
+  padding: 0 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.stone__desk {
+  z-index: 2;
+  width: min(100%, 30rem);
+  padding: 0.5rem var(--margin) calc(env(safe-area-inset-bottom, 0px) + 0.85rem);
+  grid-row: 3;
+  justify-self: center;
+  transition: transform 0.52s cubic-bezier(0.3, 0, 0.1, 1);
+  position: relative;
+}
+
+.stone:not([data-set]) .stone__desk,
+.stone[data-proof] .stone__desk {
+  transform: translateY(calc(100% + 1rem));
+}
+
+.stone__proof:not([hidden]) {
+  z-index: 3;
+  inset: auto var(--margin) calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+  gap: var(--space-2);
+  text-align: center;
+  justify-items: center;
+  animation: 0.52s cubic-bezier(0.3, 0, 0.1, 1) 0s 1 normal backwards running spike-read;
+  display: grid;
+  position: absolute;
+  background: rgba(13, 12, 11, 0.88);
+  border: 1px solid var(--stage-ink);
+  padding: var(--space-2) var(--space-3);
+}
+
+/* ==========================================================================
+   404 SPIKE SCENE & BASKET FALLBACK
+   ========================================================================== */
+.spike__scene {
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+  animation: 0.48s linear 0s 1 normal backwards running spike-in;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.spike[data-ready] .spike__head {
+  transition: transform 0.52s cubic-bezier(0.3, 0, 0.1, 1) 0.56s;
+}
+
+.spike[data-ready][data-reading] .spike__head {
+  transition-delay: 0s;
+}
+
+.spike[data-live]:not([data-ready]) .spike__head,
+.spike[data-reading] .spike__head {
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+
+.spike[data-live] .spike__how {
+  z-index: 2;
+  inset: auto var(--margin) var(--space-3);
+  text-align: center;
+  color: var(--stage-ink);
+  pointer-events: none;
+  transform: translateY(calc(100% + var(--space-4)));
+  transition: transform 0.52s cubic-bezier(0.3, 0, 0.1, 1);
+  display: block;
+  position: absolute;
+}
+
+.spike[data-ready]:not([data-reading]) .spike__how {
+  transform: none;
+}
+
+.spike[data-live] .spike__read:not([hidden]) {
+  z-index: 3;
+  inset: auto var(--margin) var(--space-3);
+  gap: var(--space-1);
+  width: fit-content;
+  max-width: calc(100% - var(--margin) * 2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  justify-items: center;
+  margin-inline: auto;
+  animation: 0.52s cubic-bezier(0.3, 0, 0.1, 1) 0.4s 1 normal backwards running spike-read;
+  display: grid;
+  position: absolute;
+}
+
+.basket[data-live] .basket__line {
+  visibility: hidden;
+  transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateY(110%);
+}
+
+.basket[data-live] [data-flat] .basket__line {
+  visibility: visible;
+  transform: none;
+}
+
+/* ==========================================================================
+   MOTION KILL-SWITCH (Accessibility & Manual Toggle)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .register-wait i,
+  .pencil__new,
+  .leading__lead,
+  .inking,
+  .inking::after,
+  .slab[data-arriving]::after,
+  .leadbar[data-arriving] > *,
+  .piece[data-arriving],
+  .marks > [data-arriving] {
+    animation: none !important;
+  }
+  .contents,
+  .contents *,
+  .contents ::before,
+  .slug__sign::before,
+  .slug__sign::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+  [data-unprinted] {
+    visibility: visible !important;
+  }
+  [data-rule] {
+    transform: none !important;
+  }
+}
+
+:root[data-motion="off"] .register-wait i,
+:root[data-motion="off"] .pencil__new,
+:root[data-motion="off"] .leading__lead,
+:root[data-motion="off"] .inking,
+:root[data-motion="off"] .inking::after,
+:root[data-motion="off"] .slab[data-arriving]::after,
+:root[data-motion="off"] .leadbar[data-arriving] > *,
+:root[data-motion="off"] .piece[data-arriving],
+:root[data-motion="off"] .marks > [data-arriving] {
+  animation: none !important;
+}
+
+:root[data-motion="off"] .contents,
+:root[data-motion="off"] .contents *,
+:root[data-motion="off"] .contents ::before,
+:root[data-motion="off"] .slug__sign::before,
+:root[data-motion="off"] .slug__sign::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+:root[data-motion="off"] [data-unprinted] {
+  visibility: visible !important;
+}
+
+:root[data-motion="off"] [data-rule] {
+  transform: none !important;
+}

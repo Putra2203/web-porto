@@ -1,0 +1,37 @@
+---
+import { ROLL_PAGES } from '../data/pages';
+
+interface Props {
+  currentPath?: string;
+  allSolid?: boolean;
+}
+
+const { currentPath = '/', allSolid = false } = Astro.props;
+const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const active = norm(currentPath);
+---
+
+<div class="press-margin">
+  <nav class={`colour-bar${allSolid ? ' colour-bar--all' : ''}`} aria-label="Pages">
+    <ul>
+      {
+        ROLL_PAGES.map((page) => {
+          const isCurrent = norm(page.path) === active;
+          return (
+            <li>
+              <a href={page.path} aria-current={isCurrent ? 'page' : undefined}>
+                <span class={`patch ${page.patchClass}`} aria-hidden="true" />
+                <span class="label">{page.shortName}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+
+  <svg class="reg" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+    <circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2" />
+    <path d="M10 0v20M0 10h20" stroke="currentColor" stroke-width="1.2" />
+  </svg>
+</div>

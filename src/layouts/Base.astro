@@ -1,0 +1,123 @@
+---
+import '../styles/tokens.css';
+import '../styles/typography.css';
+import '../styles/grid.css';
+import '../styles/chrome.css';
+import '../styles/animations.css';
+import '../styles/pages.css';
+
+import SlugLine from '../components/SlugLine.astro';
+import { ROLL_PATHS } from '../data/pages';
+import { PROFILE } from '../data/profile';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+  pageLabel?: string;
+  patchClass?: string;
+  disablePressCover?: boolean;
+}
+
+const {
+  title,
+  description = `${PROFILE.fullName} — ${PROFILE.title}. Interactive broadsheet portfolio printed in the browser with custom WebGL2, Next.js & Laravel case studies.`,
+  currentPath = '/',
+  pageLabel = 'Page 1 · Fold',
+  patchClass = 'patch--k',
+  disablePressCover = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+
+    <!-- 100% Open-Source Editorial Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Anti-FOUC Theme, Motion & Initial Press Run Cover -->
+    <script is:inline define:vars={{ disablePressCover }}>
+      (() => {
+        const root = document.documentElement;
+        const params = new URLSearchParams(location.search);
+        try {
+          const prefs = JSON.parse(localStorage.getItem('erdin-fold-proof') || '{}');
+          const edition = params.get('edition') || prefs.edition;
+          if (edition === 'day' || edition === 'night') root.dataset.edition = edition;
+          const motion = params.get('motion') || prefs.motion;
+          if (motion === 'off' || motion === 'on') root.dataset.motion = motion;
+          if (prefs.lattice) root.setAttribute('data-lattice', '');
+          if (prefs.pitch) root.style.setProperty('--dot-pitch', prefs.pitch);
+          if (prefs.turnStyle) root.dataset.turnStyle = prefs.turnStyle;
+          if (prefs.turn) root.style.setProperty('--t-turn', prefs.turn + 'ms');
+        } catch {}
+        try {
+          history.scrollRestoration = 'manual';
+        } catch {}
+        const reduced =
+          root.dataset.motion === 'off' ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const forced = params.has('intro') || params.has('at');
+        if (!disablePressCover && !reduced && (forced || (!location.hash && window.scrollY <= 4))) {
+          root.setAttribute('data-press', '');
+          root.setAttribute('data-hold', '');
+          setTimeout(() => root.removeAttribute('data-hold'), 9000);
+          setTimeout(() => root.setAttribute('data-bar', ''), 8000);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#stories">Skip to the stories</a>
+
+    <main id="stories" data-taxi>
+      <slot />
+    </main>
+
+    <!-- Global Hybrid Project Full-Color Inspection Modal -->
+    <div id="project-modal" class="project-modal" role="dialog" aria-modal="true" aria-labelledby="pm-heading" data-lenis-prevent hidden>
+      <div class="project-modal__sheet">
+        <div class="project-modal__head">
+          <div>
+            <p class="label" data-pm-meta></p>
+            <h2 id="pm-heading" class="hed-2" data-pm-title></h2>
+          </div>
+          <button type="button" class="button button--ghost" data-pm-close>Close ×</button>
+        </div>
+        <canvas class="project-modal__canvas" data-pm-canvas></canvas>
+        <p data-pm-desc></p>
+        <div class="project-tags" data-pm-stack></div>
+        <ul class="project-outcomes" data-pm-outcomes></ul>
+      </div>
+    </div>
+
+    <!-- Floating Keyboard Focus Registration Crosshair -->
+    <svg class="focus-mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <path d="M10 0v20M0 10h20" stroke="currentColor" stroke-width="1.6" />
+    </svg>
+
+    <SlugLine currentPath={currentPath} pageLabel={pageLabel} patchClass={patchClass} />
+
+    <!-- Roll Manifest JSON -->
+    <script id="roll-pages" type="application/json" set:html={JSON.stringify(ROLL_PATHS)} />
+
+    <script>
+      import '../engine/boot';
+    </script>
+  </body>
+</html>

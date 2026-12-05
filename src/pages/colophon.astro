@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import ColourBar from '../components/ColourBar.astro';
+import CropMarks from '../components/CropMarks.astro';
+import Cutline from '../components/Cutline.astro';
+import FolioHeader from '../components/FolioHeader.astro';
+import { PROFILE } from '../data/profile';
+---
+
+<Base
+  title={`Colophon. ${PROFILE.masthead}`}
+  currentPath="/colophon/"
+  pageLabel="Last page · Colophon"
+  patchClass="patch--my"
+>
+  <div data-taxi-view data-path="/colophon/" data-page="Last page · Colophon" data-patch="patch--my">
+    <!-- 3D WebGL2 Press Line Travel transition when scrolling from Puzzles to Colophon -->
+    <div class="pressrun" data-pressrun="line" aria-hidden="true"></div>
+
+    <Cutline label="Cut for Last Page · Colophon" />
+    <ColourBar currentPath="/colophon/" />
+
+    <div class="sheet page">
+      <CropMarks />
+      <FolioHeader pageLabel="Last page · Colophon" />
+
+      <div class="opener" style="text-align:center;justify-items:center;">
+        <span class="plate-tag">
+          <span class="patch patch--solid patch--my" aria-hidden="true"></span>
+          <span class="label">Last Page · Colophon · Scroll to drop the type</span>
+        </span>
+        <h1 class="bill">Colophon</h1>
+      </div>
+
+      <!-- PIED TYPE GRAVITY LETTERS + SANDPILE AUTOMATON -->
+      <section class="pie" data-pie aria-label="Colophon">
+        <div class="pie__stage" data-pie-stage>
+          <p class="pie__text" data-pie-text>
+            <span class="pie__side pie__side--left" aria-hidden="true"></span>
+            <span class="pie__side pie__side--right" aria-hidden="true"></span>
+            This portfolio for Erdin Purwa Putra was printed in a browser, on one continuous roll, by five custom WebGL2 engines written without Three.js or GSAP. Its illustrations are halftone dots at forty-five degrees with twenty-six percent newsprint dot gain, opening into full colour through the printer’s loupe. Its words are stamped one at a time in cyan, magenta, yellow, and black, and its headlines are fitted to their columns. Every platform listed here is real. The run is over, and this type is not kept. Scroll on, and it is let go.
+          </p>
+        </div>
+      </section>
+
+      <!-- LAST COPY CUT, FOLD & THROW-TO-404 -->
+      <section class="lastcopy" data-lastcopy aria-label="The last copy">
+        <span class="label" style="color:var(--ink-soft);">The last copy · Pause here to watch it fold</span>
+        <p class="masthead" style="font-size:clamp(3rem, 9vw, 7rem);">
+          <span class="masthead__half masthead__half--top">{PROFILE.masthead}</span>
+          <span class="masthead__half masthead__half--low" aria-hidden="true">{PROFILE.masthead}</span>
+        </p>
+        <p class="dek">The run is over. Thank you for reading.</p>
+        <p class="agate" style="color:var(--ink-soft);">
+          {PROFILE.fullName} · {PROFILE.title} · {PROFILE.location}
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;margin-top:var(--space-2);">
+          <a href={`mailto:${PROFILE.email}`} class="button">{PROFILE.email}</a>
+          <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" class="button button--ghost">
+            LinkedIn ↗
+          </a>
+          <a href="/design/" data-taxi-ignore class="button button--ghost">
+            How it is printed: Proof sheet <span class="manicule" aria-hidden="true">☞</span>
+          </a>
+          <button type="button" class="button button--ghost" data-manual-throw>
+            Crumple &amp; throw into 404 <span class="manicule" aria-hidden="true">☞</span>
+          </button>
+        </div>
+
+        <p class="agate" style="margin-top:var(--space-2);">
+          <a href="/">Read it again from the top <span class="manicule" aria-hidden="true">☞</span></a>
+          &nbsp;&nbsp;·&nbsp;&nbsp;
+          <a href="/?intro" data-taxi-ignore>Replay opening press run <span class="manicule" aria-hidden="true">☞</span></a>
+        </p>
+
+        <!-- Floating panel shown once the last copy folds in WebGL2 -->
+        <div class="endroll__panel" data-endroll-panel>
+          <button type="button" data-endroll-open>Open it out</button>
+          <button type="button" data-endroll-throw>Throw it away (→ 404)</button>
+        </div>
+      </section>
+
+      <nav class="page-nav agate" aria-label="Other pages">
+        <a href="/puzzles/"><span class="manicule" aria-hidden="true">☜</span> Back page: Puzzles</a>
+        <a href="/">Front page <span class="manicule" aria-hidden="true">☞</span></a>
+      </nav>
+    </div>
+  </div>
+</Base>

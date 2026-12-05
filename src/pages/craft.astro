@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import ColourBar from '../components/ColourBar.astro';
+import CropMarks from '../components/CropMarks.astro';
+import Cutline from '../components/Cutline.astro';
+import FolioHeader from '../components/FolioHeader.astro';
+import HalftoneCanvas from '../components/HalftoneCanvas.astro';
+import { PROFILE } from '../data/profile';
+---
+
+<Base
+  title={`Craft & Markup. ${PROFILE.masthead}`}
+  currentPath="/craft/"
+  pageLabel="Page 3 · Craft"
+  patchClass="patch--m"
+>
+  <div data-taxi-view data-path="/craft/" data-page="Page 3 · Craft" data-patch="patch--m">
+    <Cutline label="Cut for Page 3 · Craft & Stack" />
+    <ColourBar currentPath="/craft/" />
+
+    <div class="sheet page">
+      <CropMarks />
+      <FolioHeader pageLabel="Page 3 · Craft" />
+
+      <div class="opener slab" data-arrive="slab" style="--plate-ink: var(--magenta);">
+        <span class="plate-tag">
+          <span class="patch patch--solid patch--m" aria-hidden="true"></span>
+          <span class="label">Page 3 · The Magenta Plate · Engineering Craft</span>
+        </span>
+        <h1 class="hed-1" data-fit="2">Frontend craft meets resilient backend</h1>
+        <p class="dek">
+          Scroll slowly: the opening paragraph below obeys its own blue-pencil proofreader marks in real time.
+        </p>
+      </div>
+
+      <section class="band">
+        <article class="page__body span-4" style="display:grid;gap:var(--space-3);align-content:start;">
+          <HalftoneCanvas
+            name="markup"
+            duo="cyan"
+            variant="hero"
+            alt="A blue pencil drawing across a typed manuscript."
+            caption="Good markup separates meaning from presentation — from print copy to React and Laravel."
+          />
+
+          <!-- SCROLL-TRIGGERED OBEY-THE-MARKS PARAGRAPHS -->
+          <div class="legs" style="font-size:1.18rem;line-height:1.58;">
+            <p>
+              <span class="dateline">JAKARTA, 2026.</span>
+              Every reliable product reads cleanly before it is shipped. A sharp interface asks for
+              <em data-obey="italic">clarity</em>, a database contract demands
+              <span data-obey="caps">structure</span>, and live commerce requires
+              <strong data-obey="bold">resilience</strong> under daily load. When a workflow leaves
+              <span data-obey="caret">something</span> awkward for users, a full-stack engineer steps across both ends of the wire. Even legacy
+              <span data-obey="stet">habits</span> worth keeping are saved deliberately — what proofreaders call <em>stet</em>: let it stand.
+            </p>
+            <p>
+              On the frontend, I translate complex Figma systems into fast, responsive interfaces using
+              <strong>Next.js</strong>, <strong>React</strong>, <strong>TypeScript</strong>, and
+              <strong>Tailwind CSS</strong> — keeping mobile-first usability and perceived speed front and centre.
+            </p>
+            <p>
+              On the backend, I build maintainable <strong>Laravel</strong> applications covering product catalogs, CRM state, multi-tier affiliate tracking, RESTful APIs, and automated analytics aggregation. One pencil marks both sides of the stack. Try it on the desk below.
+            </p>
+          </div>
+        </article>
+
+        <aside class="span-2 ruled word" aria-label="Full-stack layers">
+          <dl>
+            <dt>Frontend Plate</dt>
+            <dd>Next.js · React.js · TypeScript · Tailwind CSS · Figma-to-Code · Responsive &amp; Mobile-First UX</dd>
+            <dt>Backend Plate</dt>
+            <dd>Laravel · RESTful APIs · CRM Systems · Affiliate Attribution · Report Aggregation</dd>
+            <dt>Workflow</dt>
+            <dd>Unit-based audit tracking, API data-fetching optimization, cross-functional delivery under tight deadlines.</dd>
+          </dl>
+          <HalftoneCanvas
+            name="tag"
+            duo="cyan"
+            pitch={4}
+            loop={6}
+            variant="small"
+            alt="A blue underline morphing into angle brackets while the word leans into italic."
+            caption="From proofreader marks to semantic HTML tags."
+          />
+        </aside>
+      </section>
+
+      <!-- INTERACTIVE BLUE PENCIL DESK -->
+      <section class="band" aria-label="The desk: pick up the blue pencil">
+        <div class="span-all desk" data-markup>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">
+            <h2 class="label">The Desk · Pick up the blue pencil</h2>
+            <span class="agate" style="color:var(--ink-soft);">Keyboard: ← / → move · Enter marks · Keys 1–4 pick tool</span>
+          </div>
+
+          <div class="desk__tools" role="toolbar" aria-label="Blue pencil marks">
+            <button type="button" class="tool-btn" data-mark="strike" aria-pressed="true">1 · Strike &lt;del&gt;</button>
+            <button type="button" class="tool-btn" data-mark="italic" aria-pressed="false">2 · Underline &lt;em&gt;</button>
+            <button type="button" class="tool-btn" data-mark="bold" aria-pressed="false">3 · Wavy &lt;strong&gt;</button>
+            <button type="button" class="tool-btn" data-mark="insert" aria-pressed="false">4 · Caret &lt;ins&gt;</button>
+            <button type="button" class="button button--ghost" data-markup-reset>Clean copy</button>
+          </div>
+
+          <div class="markup__sheet">
+            <p class="markup__copy" data-markup-copy tabindex="0">
+              Erdin ships full-stack products across Next.js and Laravel before they reach daily customers. Strike out slow redundant queries, underline clean semantic UI, give bold weight to core CRM logic, and insert a caret wherever clarity is missing.
+            </p>
+          </div>
+
+          <p class="agate" data-markup-said aria-live="polite" style="color:var(--ink-soft);">
+            Clean copy. Click any word to mark it with the blue pencil.
+          </p>
+
+          <div>
+            <p class="label" style="margin-bottom:0.35rem;">What the pencil wrote (live HTML)</p>
+            <pre class="desk__code" data-markup-source></pre>
+          </div>
+        </div>
+      </section>
+
+      <nav class="page-nav agate" aria-label="Other pages">
+        <a href="/works/"><span class="manicule" aria-hidden="true">☜</span> Page 2: Works</a>
+        <a href="/career/">Page 4: Career <span class="manicule" aria-hidden="true">☞</span></a>
+      </nav>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,265 @@
+/* ==========================================================================
+   DESIGN TOKENS — Day / Night Editions, CMYK Overprint, Motion & Grid
+   ========================================================================== */
+
+:root {
+  /* Paper & Ink — Day Edition */
+  --paper: #eeeae3;
+  --paper-shade: #e1dcd3;
+  --newsprint: #ceccc6;
+  --ink: #2d2926;
+  --ink-soft: #58544e;
+  --rule: #92908b;
+
+  /* Four Process Inks */
+  --cyan: #2295b7;
+  --cyan-ink: #1e617d;
+  --magenta: #c45f86;
+  --magenta-ink: #903d58;
+  --yellow: #d4c14f;
+  --overprint: multiply;
+  --stage-ink: #ece7de;
+
+  /* Typography — 100% Open-Source Editorial Voices */
+  --font-mast: "Playfair Display", Georgia, serif;
+  --mast-wght: 700;
+  --mast-wdth: 100%;
+  --mast-track: -0.03em;
+  --mast-case: none;
+  --mast-scale: 1;
+  --mast-crease: 56%;
+
+  --font-hed: "Instrument Serif", "Playfair Display", Georgia, serif;
+  --hed-wght: 400;
+  --banner-wght: 400;
+  --hed-wdth: 100%;
+  --hed-wdth-min: 100%;
+  --hed-wdth-max: 100%;
+  --hed-track: -0.012em;
+  --hed-scale: 1.14;
+  --banner-case: none;
+  --banner-lh: 0.92;
+
+  --font-text: "Newsreader", Georgia, serif;
+  --text-scale: 1;
+  --text-wght: 400;
+
+  --font-agate: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --agate-scale: 1;
+  --agate-track: 0.02em;
+  --agate-wdth: 100%;
+  --numeral-wght: 700;
+  --numeral-track: -0.04em;
+
+  /* Vertical Rhythm & Spacing (quarter-line system) */
+  --line: 1.375rem;
+  --module: calc(var(--line) * 4);
+  --space-1: 0.375rem;
+  --space-2: 0.75rem;
+  --space-3: 1.5rem;
+  --space-4: 3rem;
+  --space-5: 6rem;
+
+  /* Broadsheet Grid (>= 1200px) */
+  --cols: 6;
+  --gutter: 1.5rem;
+  --margin: 3rem;
+  --slug-height: 2.5rem;
+  --bar-height: 3.5rem;
+
+  /* Motion — Only Paper Moves */
+  --ease-settle: cubic-bezier(0.2, 0.9, 0.25, 1.08);
+  --ease-slide: cubic-bezier(0.3, 0, 0.1, 1);
+  --ease-lift: cubic-bezier(0.4, 0, 0.6, 1);
+  --t-snap: 0.12s;
+  --t-ink: 0.18s;
+  --t-slide: 0.32s;
+  --t-fold: 0.7s;
+  --t-turn: 1.3s;
+
+  /* Halftone Screen */
+  --dot-pitch: 6;
+}
+
+/* Berliner Format (768px – 1199px) */
+@media (width <= 1199px) {
+  :root {
+    --cols: 4;
+    --gutter: 1.25rem;
+    --margin: 2rem;
+  }
+}
+
+/* Pocket Format (<= 767px) */
+@media (width <= 767px) {
+  :root {
+    --cols: 2;
+    --gutter: 1rem;
+    --margin: 1rem;
+  }
+}
+
+/* Night Edition (Explicit) */
+[data-edition="night"] {
+  --paper: #252628;
+  --paper-shade: #303134;
+  --newsprint: #343538;
+  --ink: #e0dcd3;
+  --ink-soft: #a9a59d;
+  --rule: #5c5b58;
+  --cyan: #62bddb;
+  --cyan-ink: #62bddb;
+  --magenta: #e791ad;
+  --magenta-ink: #e791ad;
+  --yellow: #e4d265;
+  --overprint: screen;
+}
+
+/* Night Edition (OS Preference fallback) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-edition="day"]) {
+    --paper: #252628;
+    --paper-shade: #303134;
+    --newsprint: #343538;
+    --ink: #e0dcd3;
+    --ink-soft: #a9a59d;
+    --rule: #5c5b58;
+    --cyan: #62bddb;
+    --cyan-ink: #62bddb;
+    --magenta: #e791ad;
+    --magenta-ink: #e791ad;
+    --yellow: #e4d265;
+    --overprint: screen;
+  }
+}
+
+/* Day Edition (Explicit override) */
+[data-edition="day"] {
+  --paper: #eeeae3;
+  --paper-shade: #e1dcd3;
+  --newsprint: #ceccc6;
+  --ink: #2d2926;
+  --ink-soft: #58544e;
+  --rule: #92908b;
+  --cyan: #2295b7;
+  --cyan-ink: #1e617d;
+  --magenta: #c45f86;
+  --magenta-ink: #903d58;
+  --yellow: #d4c14f;
+  --overprint: multiply;
+}
+
+/* High Contrast */
+@media (prefers-contrast: more) {
+  :root {
+    --paper: #ffffff;
+    --paper-shade: #ececec;
+    --ink: #000000;
+    --ink-soft: #222222;
+    --rule: #444444;
+    --cyan-ink: #0b3f55;
+    --magenta-ink: #6a1f3a;
+  }
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding-bottom: var(--slug-height);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-weight: var(--text-wght);
+  font-size: calc(1.0625rem * var(--text-scale));
+  line-height: var(--line);
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  overflow-x: clip;
+}
+
+@media (width <= 767px) {
+  body {
+    font-size: calc(1.125rem * var(--text-scale));
+  }
+}
+
+::selection {
+  background: var(--yellow);
+  color: #2d2926;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan-ink);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+}
+
+.skip {
+  position: fixed;
+  top: -100px;
+  left: var(--margin);
+  z-index: 100;
+  padding: 0.5rem 0.875rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-agate);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: var(--space-2);
+}
+
+/* Lenis integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-autoToggle {
+  transition-behavior: allow-discrete;
+  transition-property: overflow;
+  transition-duration: 1ms;
+}

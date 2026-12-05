@@ -1,0 +1,13 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="cutline" aria-hidden="true">
+  <span>✂ {label}</span>
+  <span class="cutline__rule"></span>
+  <span>ERDIN PUTRA · ED. 1</span>
+</div>

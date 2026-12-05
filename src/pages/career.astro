@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import ColourBar from '../components/ColourBar.astro';
+import CropMarks from '../components/CropMarks.astro';
+import Cutline from '../components/Cutline.astro';
+import FolioHeader from '../components/FolioHeader.astro';
+import HalftoneCanvas from '../components/HalftoneCanvas.astro';
+import { PROFILE } from '../data/profile';
+---
+
+<Base
+  title={`Career & Leading. ${PROFILE.masthead}`}
+  currentPath="/career/"
+  pageLabel="Page 4 · Career"
+  patchClass="patch--y"
+>
+  <div data-taxi-view data-path="/career/" data-page="Page 4 · Career" data-patch="patch--y">
+    <!-- 3D WebGL2 Press Deck Descent transition when scrolling down from Page 3 (Craft) -->
+    <div class="pressrun" data-pressrun="over" aria-hidden="true"></div>
+
+    <Cutline label="Cut for Page 4 · Career & Education" />
+    <ColourBar currentPath="/career/" />
+
+    <!-- data-leading-scroll injects animated yellow lead strips opening up between each role -->
+    <div class="sheet page" data-leading-scroll>
+      <CropMarks />
+      <FolioHeader pageLabel="Page 4 · Career" />
+
+      <div class="opener slab" data-arrive="slab" style="--plate-ink: var(--yellow);">
+        <span class="plate-tag">
+          <span class="patch patch--solid patch--y" aria-hidden="true"></span>
+          <span class="label">Page 4 · The Yellow Plate · Experience &amp; Education</span>
+        </span>
+        <h1 class="hed-1" data-fit="2">Five teams, from Semarang to Jakarta</h1>
+        <p class="dek">
+          In the composing room, printers insert thin strips of lead to give every line room to breathe. Scroll to watch each career chapter open up.
+        </p>
+      </div>
+
+      <section class="band">
+        <div class="span-4" style="display:grid;gap:var(--space-2);align-content:start;">
+          <HalftoneCanvas
+            name="leading"
+            variant="hero"
+            alt="Four lines of metal type with thin strips of lead drawn between them."
+            caption="Consistent pacing across agencies, government institutions, freelance launches, and live commerce."
+          />
+
+          <!-- All 5 Verified Roles from Erdin's LinkedIn PDF -->
+          {
+            PROFILE.experiences.map((exp) => (
+              <article class="role-card" id={exp.id}>
+                <div class="role-card__head">
+                  <div>
+                    <p class="label" style="color:var(--cyan-ink);">{exp.period} · {exp.duration}</p>
+                    <h2 class="hed-2">{exp.company}</h2>
+                    <p class="dek" style="font-size:1.05rem;">{exp.role}</p>
+                  </div>
+                  <span class="agate" style="color:var(--ink-soft);">{exp.location}</span>
+                </div>
+                <p>
+                  <span class="dateline">{exp.dateline}</span> {exp.summary}
+                </p>
+                <ul class="project-outcomes">
+                  {exp.bullets.map((b) => <li>{b}</li>)}
+                </ul>
+                <div class="project-tags">
+                  {exp.stack.map((s) => <span class="project-tag">{s}</span>)}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <aside class="span-2 ruled word" aria-label="Education and leading definition">
+          <dl>
+            <dt>Education</dt>
+            <dd>
+              <strong>{PROFILE.education.school}</strong> ({PROFILE.education.shortName})<br />
+              {PROFILE.education.degree}<br />
+              <span class="agate" style="color:var(--ink-soft);">{PROFILE.education.period} · {PROFILE.education.location}</span>
+            </dd>
+            <dt>Current Base</dt>
+            <dd>{PROFILE.location} (working across Depok &amp; Jakarta)</dd>
+            <dt>Top Specialties</dt>
+            <dd>Full-Stack Development · Next.js · Laravel · CRM &amp; Affiliate Platforms · Analytics Dashboards</dd>
+          </dl>
+
+          <HalftoneCanvas
+            name="leads"
+            duo="yellow"
+            pitch={4}
+            loop={7}
+            variant="small"
+            alt="Five lines of type moving apart as yellow strips of lead slide between them."
+            caption="Metal strips slide in, giving every line breathing room."
+          />
+
+          <blockquote class="pull">
+            “Three full-stack products shipped in four months, owning both Next.js and Laravel.”
+          </blockquote>
+        </aside>
+      </section>
+
+      <!-- INTERACTIVE LEADING DESK -->
+      <section class="band" aria-label="The desk: pull the leads">
+        <div class="span-all desk" data-leading>
+          <h2 class="label">The Desk · Pull the leads</h2>
+          <p class="agate" style="color:var(--ink-soft);">
+            Click between any two lines of Erdin’s summary to insert or remove a 2-point metal lead strip.
+          </p>
+
+          <div class="desk__tools">
+            <button type="button" class="tool-btn" data-lead="in" aria-pressed="true">Put lead in (+2pt)</button>
+            <button type="button" class="tool-btn" data-lead="out" aria-pressed="false">Take lead out (−2pt)</button>
+            <button type="button" class="button button--ghost" data-lead-all="add">Lead every line</button>
+            <button type="button" class="button button--ghost" data-lead-all="solid">Set solid</button>
+          </div>
+
+          <div class="leading__forme" data-leading-forme>
+            <p data-leading-copy>
+              This paragraph is set solid. Put a metal strip between any two lines and they move apart, just like giving an engineering roadmap proper room to scale. From RMO 2024 in Semarang to live multi-storefront commerce at Bigmove Intelligent, spacing turns dense output into legible work.
+            </p>
+          </div>
+
+          <p class="agate" data-leading-said aria-live="polite" style="color:var(--ink-soft);">
+            Set solid: twelve-point type with no lead.
+          </p>
+
+          <div>
+            <p class="label" style="margin-bottom:0.35rem;">What the leads come to (live CSS)</p>
+            <pre class="desk__code" data-leading-source>p &#123; line-height: 1; &#125;</pre>
+          </div>
+        </div>
+      </section>
+
+      <nav class="page-nav agate" aria-label="Other pages">
+        <a href="/craft/"><span class="manicule" aria-hidden="true">☜</span> Page 3: Craft</a>
+        <a href="/contact/">Page 5: Cut &amp; paste <span class="manicule" aria-hidden="true">☞</span></a>
+      </nav>
+    </div>
+  </div>
+</Base>

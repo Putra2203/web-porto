@@ -1,0 +1,360 @@
+---
+import Base from '../layouts/Base.astro';
+import ColourBar from '../components/ColourBar.astro';
+import CropMarks from '../components/CropMarks.astro';
+import HalftoneCanvas from '../components/HalftoneCanvas.astro';
+import { PROFILE } from '../data/profile';
+---
+
+<Base
+  title={`${PROFILE.masthead}. ${PROFILE.tagline}`}
+  currentPath="/"
+  pageLabel="Page 1 · Fold"
+  patchClass="patch--k"
+>
+  <div data-taxi-view data-path="/" data-page="Page 1 · Fold" data-patch="patch--k">
+    <ColourBar currentPath="/" allSolid={true} />
+
+    <div class="sheet">
+      <CropMarks />
+
+      <!-- Front Page Broadsheet Header -->
+      <header class="front-head">
+        <div class="ear" aria-label="Career summary">
+          <span class="label">{PROFILE.careerBadge.heading}</span>
+          <span class="numeral ear__num">{PROFILE.careerBadge.figure}</span>
+          <span class="agate" style="color: var(--ink-soft);">{PROFILE.careerBadge.line}</span>
+        </div>
+
+        <a href="/" class="masthead" aria-label={PROFILE.fullName}>
+          <span class="masthead__half masthead__half--top">{PROFILE.masthead}</span>
+          <span class="masthead__half masthead__half--low" aria-hidden="true">{PROFILE.masthead}</span>
+        </a>
+
+        <div class="ear ear--right" aria-label="Edition notice">
+          <span class="label">Edition</span>
+          <span class="numeral ear__num">{PROFILE.edition}</span>
+          <span class="agate" style="color: var(--ink-soft);">{PROFILE.editionNote}</span>
+        </div>
+      </header>
+
+      <div class="dateline-bar agate">
+        <span data-today>Saturday 5 December 2026</span>
+        <b>{PROFILE.tagline}</b>
+        <span>First edition · {PROFILE.location}</span>
+      </div>
+
+      <!-- ABOVE THE FOLD -->
+      <section class="band front" aria-label="Above the fold">
+        <article id="fold" class="span-4" style="display:grid;gap:var(--space-2);align-content:start;">
+          <h1 class="banner" data-fit="2">
+            <a href="#lead-turn">
+              Full-stack systems,<br />
+              <span
+                class="slab"
+                data-arrive="slab"
+                style="display:inline-block;background:var(--ink);color:var(--paper);padding:0.04em 0.22em 0.08em;margin-top:0.06em;"
+              >
+                built to run daily
+              </span>
+            </a>
+          </h1>
+          <p class="dek">
+            Multi-storefront marketplaces, analytics tools, and warehouse audit platforms — engineered in Next.js and Laravel by {PROFILE.fullName}.
+          </p>
+
+          <HalftoneCanvas
+            name="front"
+            duo="yellow"
+            variant="hero"
+            alt="A folded broadsheet copy of Erdin Putra lying on a second copy. Move your cursor or scroll slowly to turn and unfold it."
+            caption="This portfolio, folded. Move your pointer across the screen to inspect with the loupe — or scroll to unfold the lower half."
+          />
+
+          <p class="agate">
+            <a href="#lead-turn" class="jump">
+              Unfold to read the lead story <span class="manicule" aria-hidden="true">☞</span>
+            </a>
+            &nbsp;&nbsp;·&nbsp;&nbsp;
+            <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+            &nbsp;&nbsp;·&nbsp;&nbsp;
+            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </p>
+        </article>
+
+        <aside class="span-2 ruled" style="display:grid;gap:var(--space-3);align-content:start;">
+          <article id="web" style="display:grid;gap:var(--space-1);">
+            <span class="label" style="color: var(--cyan-ink);">Selected Works · Page 2</span>
+            <h2 class="hed-2" data-fit="3">
+              <a href="/works/">Six platforms shipped across five teams</a>
+            </h2>
+            <p>
+              <span class="dateline">DEPOK &amp; SEMARANG.</span>
+              From Bigmove Intelligent’s multi-storefront marketplace and CRM to Komdigi’s WIMAS warehouse tracking system and three solo full-stack builds delivered at Techarea Indonesia.
+            </p>
+            <a href="/works/" class="jump">
+              Continued on page 2 <span class="manicule" aria-hidden="true">☞</span>
+            </a>
+          </article>
+
+          <nav class="index-box" aria-label="Index">
+            <h2 class="label">Index</h2>
+            <ul class="index">
+              <li><a href="#lead-turn">Fold · About Erdin</a><span>1</span></li>
+              <li><a href="/works/">Works · 6 Platforms</a><span>2</span></li>
+              <li><a href="/craft/">Craft · Next.js &amp; Laravel</a><span>3</span></li>
+              <li><a href="/career/">Career · 5 Roles</a><span>4</span></li>
+              <li><a href="/contact/">Cut &amp; paste · Brief</a><span>5</span></li>
+              <li><span style="color:var(--ink-soft);">AI Workflows</span><span>2nd ed.</span></li>
+              <li><span style="color:var(--ink-soft);">Design Systems</span><span>2nd ed.</span></li>
+              <li><a href="/puzzles/">Puzzles · 3D Metal Type</a><span>Back</span></li>
+              <li><a href="/colophon/">Colophon &amp; Last Copy</a><span>Last</span></li>
+            </ul>
+          </nav>
+        </aside>
+      </section>
+
+      <!-- THE FOLD (triggers 3D WebGL2 Press-Room Unfold + 7-second idle nudge) -->
+      <div class="fold" role="separator" aria-label="The fold" aria-orientation="horizontal">
+        <span class="fold__mark">The fold · scroll to open</span>
+      </div>
+
+      <!-- BELOW THE FOLD: LEAD STORY CONTINUED -->
+      <section id="lead-turn" class="band turn" aria-label="The lead story, continued">
+        <div class="span-all">
+          <p class="label" style="color: var(--ink-soft);">
+            From above the fold · {PROFILE.title}
+          </p>
+        </div>
+
+        <div class="span-2 legs">
+          <p>
+            <span class="dateline">JAKARTA, 2026.</span>
+            As a Full Stack Engineer at <strong>Bigmove Intelligent</strong>, I build and maintain an all-in-one marketplace platform spanning multiple storefronts — covering product listing, CRM, and an affiliate system that supports live daily transaction volume.
+          </p>
+        </div>
+
+        <div class="span-2 ruled legs">
+          <p>
+            My work bridges <strong>Next.js</strong> and <strong>Laravel</strong> across both customer-facing storefronts and backend domain logic, alongside developing an Umrah travel booking platform. Before Depok, I shipped three full-stack products in four months at <strong>Techarea Indonesia</strong>.
+          </p>
+        </div>
+
+        <div class="span-2 ruled legs">
+          <p>
+            Grounded in a Bachelor’s degree in Informatics Engineering from <strong>Universitas Dian Nuswantoro</strong> (2022–2025), I also built <strong>WIMAS</strong> for Komdigi, shipped municipal web apps for Dinas Kominfo Kota Semarang, and engineered RMO 2024 for FK UNIMUS.
+          </p>
+          <a href="/works/" class="jump">
+            Turn to page 2: Works <span class="manicule" aria-hidden="true">☞</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- IN FIGURES -->
+      <section class="band band--figures" aria-label="Career in figures">
+        {
+          PROFILE.figures.map((fig, idx) => (
+            <div class={`span-${idx === 0 || idx === 3 ? '2' : '1'} figure-stat${idx > 0 ? ' ruled' : ''}`}>
+              <span class="numeral figure-stat__val">{fig.value}</span>
+              <span class="label figure-stat__lbl">{fig.label}</span>
+            </div>
+          ))
+        }
+      </section>
+
+      <!-- 3 QUICK STORIES (Pages 3, 4, 5 Teasers with Interactive Mini Badges) -->
+      <section class="band" aria-label="Below the fold stories">
+        <article id="markup" class="quick span-2">
+          <HalftoneCanvas
+            name="markup"
+            duo="cyan"
+            variant="card"
+            alt="A blue pencil drawing a line across a typed manuscript."
+            caption="Pick up the pencil and mark the stack on page 3."
+          />
+          <div class="mini" aria-hidden="true">
+            <span class="mini__word"><em>Craft</em></span>
+            <span class="marks">
+              <span class="marks__line" data-arrive="mark"></span>
+              <span class="marks__wavy" data-arrive="mark"></span>
+            </span>
+          </div>
+          <h2 class="hed-2" data-fit="3">
+            <a href="/craft/">Frontend craft meets resilient backend</a>
+          </h2>
+          <p>
+            <span class="dateline">MARKUP &amp; LOGIC.</span>
+            From pixel-perfect Figma translation in React, Next.js, and Tailwind CSS to clean Laravel REST APIs, CRM pipelines, and affiliate tracking rules.
+          </p>
+          <a href="/craft/" class="jump">Continued on page 3 <span class="manicule" aria-hidden="true">☞</span></a>
+        </article>
+
+        <article id="leading" class="quick span-2 ruled">
+          <HalftoneCanvas
+            name="leading"
+            variant="card"
+            alt="Four bars of metal type with thin strips of lead sliding between them."
+            caption="Put a strip of lead between the milestones on page 4."
+          />
+          <div class="mini mini--leading" aria-hidden="true">
+            <span class="leadbar" data-arrive="leadbar"><span></span></span>
+            <span class="mini__word" style="font-size:1.15rem;">Career Timeline</span>
+            <span class="leadbar" data-arrive="leadbar"><span></span></span>
+          </div>
+          <h2 class="hed-2" data-fit="3">
+            <a href="/career/">Five teams, from Semarang to Jakarta</a>
+          </h2>
+          <p>
+            <span class="dateline">2024 – PRESENT.</span>
+            Bigmove Intelligent, Techarea Indonesia, Komdigi Balai Monitoring Kelas 1, Dinas Kominfo Kota Semarang, and FK UNIMUS — plus Informatics Engineering at UDINUS.
+          </p>
+          <a href="/career/" class="jump">Continued on page 4 <span class="manicule" aria-hidden="true">☞</span></a>
+        </article>
+
+        <article id="cut-and-paste" class="quick span-2 ruled berliner-wide">
+          <HalftoneCanvas
+            name="cut"
+            variant="card"
+            alt="A pair of steel editor's scissors opening over a dashed line."
+            caption="Cut words out of this paper and paste up a brief."
+          />
+          <div class="mini mini--cut" aria-hidden="true">
+            <span class="piece piece--cut" data-arrive="piece">CUT</span>
+            <span class="piece piece--and" data-arrive="piece">AND</span>
+            <span class="piece piece--paste" data-arrive="piece">PASTE</span>
+          </div>
+          <h2 class="hed-2" data-fit="3">
+            <a href="/contact/">Cut a project brief out of this paper</a>
+          </h2>
+          <p>
+            <span class="dateline">SEND A NOTE.</span>
+            Draw the 3D steel scissors across our clippings to assemble a custom brief, copy it to your clipboard, or send it straight to {PROFILE.email}.
+          </p>
+          <a href="/contact/" class="jump">Continued on page 5 <span class="manicule" aria-hidden="true">☞</span></a>
+        </article>
+      </section>
+
+      <hr class="rule-section" />
+
+      <!-- THE REST OF THE PAPER (Editorial Furniture with 12.6 FPS Looping Halftones) -->
+      <section class="band furniture" aria-label="The rest of the paper">
+        <div class="furniture-box span-2">
+          <h2 class="label">On the bench · Next edition</h2>
+          <HalftoneCanvas
+            name="clock"
+            pitch={4}
+            loop={24}
+            variant="small"
+            alt="An analog clock with turning hands resting over a column of type."
+          />
+          <article>
+            <h3 class="hed-3">Multi-tenant commerce playbooks</h3>
+            <p class="agate" style="color:var(--ink-soft);">Patterns for sharing catalogs, CRM records, and affiliate links safely across storefronts.</p>
+          </article>
+          <article>
+            <h3 class="hed-3">Real-time reporting queues</h3>
+            <p class="agate" style="color:var(--ink-soft);">Keeping TikTok and retail dashboards crisp without stalling Laravel request workers.</p>
+          </article>
+          <article>
+            <h3 class="hed-3">Shader-assisted editorial UI</h3>
+            <p class="agate" style="color:var(--ink-soft);">Bringing tactile print metaphors to fast, static web pages without heavy bundles.</p>
+          </article>
+        </div>
+
+        <div class="furniture-box span-2 ruled">
+          <h2 class="label">Puzzles · Back page</h2>
+          <p class="hed-3">
+            <a href="/puzzles/">Sudoku, crossword, Spot the typo. New at midnight — playable in 3D metal type.</a>
+          </p>
+          <ul class="index">
+            <li><span>Sudoku</span><span>Nine by nine</span></li>
+            <li><span>Tech Crossword</span><span>Five by five</span></li>
+            <li><span>Spot the typo</span><span>Blue pencil</span></li>
+          </ul>
+          <a href="/puzzles/" class="jump">Play on the back page <span class="manicule" aria-hidden="true">☞</span></a>
+
+          <h2 class="label" style="margin-top:var(--space-2);">Corrections</h2>
+          <HalftoneCanvas
+            name="correct"
+            duo="cyan"
+            pitch={4}
+            loop={5}
+            variant="small"
+            alt="A column of type where one word is struck out in blue pencil and corrected above."
+          />
+          <p style="font-size:0.9375rem;">
+            <b>INTERNAL TOOLS.</b> It is often assumed government and warehouse dashboards must feel clunky. WIMAS at Komdigi replaced spreadsheets and clipboards with a fast Next.js unit-tracking UI.
+          </p>
+        </div>
+
+        <div class="furniture-box span-2 ruled berliner-wide">
+          <h2 class="label">Retired workflows</h2>
+          <HalftoneCanvas
+            name="candle"
+            duo="yellow"
+            pitch={4}
+            loop={6}
+            variant="small"
+            alt="A flickering candle burning in the dark."
+          />
+          <p style="font-size:0.9375rem;">
+            <b>Manual inventory sheets.</b> Retired November 2025 at Komdigi Semarang. Survived by unit-based tracking and audit logs in WIMAS.
+          </p>
+          <p style="font-size:0.9375rem;">
+            <b>Copy-pasted social CSVs.</b> Replaced 2026 at Techarea Indonesia by automated TikTok analytics aggregation.
+          </p>
+
+          <h2 class="label" style="margin-top:var(--space-2);">Lost and found</h2>
+          <HalftoneCanvas
+            name="glass"
+            pitch={4}
+            loop={7}
+            variant="small"
+            alt="A reading glass moving back and forth over a column of type, magnifying lines."
+          />
+          <p style="font-size:0.9375rem;">
+            <b>FOUND.</b> Clean REST contracts between Next.js frontends and Laravel APIs. <b>LOST.</b> Registration bottlenecks during RMO 2024 traffic spikes.
+          </p>
+        </div>
+      </section>
+
+      <hr class="rule-section" />
+
+      <!-- CLASSIFIED -->
+      <section class="band" aria-label="Classified">
+        <div class="span-all" style="display:grid;gap:var(--space-2);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;">
+            <h2 class="label">Classified &amp; Notices</h2>
+            <span class="agate" style="color:var(--ink-soft);">Hover any halftone picture to inspect dots through the printer’s loupe</span>
+          </div>
+          <div style="max-width:22rem;">
+            <HalftoneCanvas
+              name="bell"
+              duo="yellow"
+              pitch={4}
+              loop={4}
+              variant="small"
+              alt="A handbell ringing with sound waves radiating to both sides."
+            />
+          </div>
+          <div class="classified-grid">
+            <p class="classified-item"><b>CORE STACK.</b> {PROFILE.topSkills.join(' · ')}.</p>
+            <p class="classified-item"><b>DIRECT LINE.</b> Write to <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a> or connect at <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">{PROFILE.linkedinHandle}</a>.</p>
+            <p class="classified-item"><b>EDUCATION.</b> {PROFILE.education.school} ({PROFILE.education.shortName}) — {PROFILE.education.degree}, {PROFILE.education.period}.</p>
+            <p class="classified-item"><b>HYBRID HALFTONES.</b> Project previews on Page 2 are screened at 45° and 75°. Hover with the loupe or click to inspect in full colour.</p>
+            <p class="classified-item"><b>FOUR INKS.</b> Cyan, magenta, yellow and black overprinted via CSS blend modes (<code>multiply</code> by day, <code>screen</code> by night).</p>
+            <p class="classified-item"><b>NIGHT EDITION.</b> Printed on dark paper for late readers. Switch anytime at the foot of the screen.</p>
+            <p class="classified-item"><b>PRESS RUN.</b> This portfolio came off a WebGL2 web press as you arrived. <a href="/?intro" data-taxi-ignore>Run it again ☞</a></p>
+            <p class="classified-item"><b>PROOF SHEET.</b> Colours, type scale, dot gain, and interactive motion trials are open for inspection. <a href="/design/" data-taxi-ignore>See the proof sheet ☞</a></p>
+            <p class="classified-item"><b>SPIKED COPY.</b> Missing pages land on the editor’s spike as 3D crumpled paper balls. <a href="/404.html" data-taxi-ignore>Visit 404 ☞</a></p>
+          </div>
+        </div>
+      </section>
+
+      <nav class="page-nav agate" aria-label="Other pages">
+        <a href="/colophon/"><span class="manicule" aria-hidden="true">☜</span> Last page: Colophon</a>
+        <a href="/works/">Page 2: Works <span class="manicule" aria-hidden="true">☞</span></a>
+      </nav>
+    </div>
+  </div>
+</Base>
