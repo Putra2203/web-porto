@@ -76,10 +76,20 @@ function updateHit(): void {
     : null;
 }
 
+let loupeRaf = 0;
+
 export function notifyLoupes(): void {
   if (!rawPointer && loupeListeners.size === 0) return;
   updateHit();
   loupeListeners.forEach((fn) => fn());
+}
+
+function scheduleLoupes(): void {
+  if (!rawPointer || loupeListeners.size === 0 || loupeRaf) return;
+  loupeRaf = requestAnimationFrame(() => {
+    loupeRaf = 0;
+    notifyLoupes();
+  });
 }
 
 function ensurePointerBound(): void {
@@ -90,16 +100,20 @@ function ensurePointerBound(): void {
     (e) => {
       if (e.pointerType !== 'touch') {
         rawPointer = { x: e.clientX, y: e.clientY };
-        notifyLoupes();
+        scheduleLoupes();
       }
     },
     { passive: true },
   );
   document.documentElement.addEventListener('pointerleave', () => {
     rawPointer = null;
+    if (loupeRaf) {
+      cancelAnimationFrame(loupeRaf);
+      loupeRaf = 0;
+    }
     notifyLoupes();
   });
-  window.addEventListener('scroll', notifyLoupes, { passive: true });
+  window.addEventListener('scroll', scheduleLoupes, { passive: true });
 }
 
 function screenDots(
@@ -117,20 +131,42 @@ function screenDots(
   const rad = (degrees * Math.PI) / 180;
   const cos = Math.cos(rad);
   const sin = Math.sin(rad);
+  const wHalf = w * 0.5;
+  const hHalf = h * 0.5;
+  const pCos = cos * pitch;
+  const pSin = sin * pitch;
   const span = Math.ceil(Math.hypot(w, h) / pitch / 2) + 1;
   const { data, width: sw, height: sh } = source;
   const maxR2 = lens ? (lens.r + pitch) ** 2 : 0;
 
+  let gxMin = -span;
+  let gxMax = span;
+  let gyMin = -span;
+  let gyMax = span;
+  if (lens) {
+    const dx = lens.x - wHalf;
+    const dy = lens.y - hHalf;
+    const cx = (dx * cos + dy * sin) / pitch;
+    const cy = (-dx * sin + dy * cos) / pitch;
+    const gr = Math.ceil((lens.r + pitch) / pitch) + 1;
+    gxMin = Math.max(-span, Math.floor(cx - gr));
+    gxMax = Math.min(span, Math.ceil(cx + gr));
+    gyMin = Math.max(-span, Math.floor(cy - gr));
+    gyMax = Math.min(span, Math.ceil(cy + gr));
+  }
+
   ctx.fillStyle = ink;
   ctx.beginPath();
-  for (let gx = -span; gx <= span; gx += 1) {
-    for (let gy = -span; gy <= span; gy += 1) {
-      const sx = w / 2 + (gx * cos - gy * sin) * pitch;
-      const sy = h / 2 + (gx * sin + gy * cos) * pitch;
+  for (let gx = gxMin; gx <= gxMax; gx += 1) {
+    const baseX = wHalf + gx * pCos;
+    const baseY = hHalf + gx * pSin;
+    for (let gy = gyMin; gy <= gyMax; gy += 1) {
+      const sx = baseX - gy * pSin;
+      const sy = baseY + gy * pCos;
       if (sx < -pitch || sy < -pitch || sx > w + pitch || sy > h + pitch) continue;
       if (lens && (sx - lens.x) ** 2 + (sy - lens.y) ** 2 > maxR2) continue;
-      const ix = Math.min(sw - 1, Math.max(0, Math.round(sx * scale)));
-      const iy = Math.min(sh - 1, Math.max(0, Math.round(sy * scale)));
+      const ix = Math.min(sw - 1, Math.max(0, (sx * scale + 0.5) | 0));
+      const iy = Math.min(sh - 1, Math.max(0, (sy * scale + 0.5) | 0));
       let v = 1 - data[(iy * sw + ix) * 4] / 255;
       if (gain) v = applyDotGain(v);
       if (v < 0.025) continue;

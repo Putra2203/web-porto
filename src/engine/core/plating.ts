@@ -49,32 +49,47 @@ export function plateElements(
 
   const clipBottom = height;
 
+  const isSkippedEl = (el: Element) =>
+    el.hasAttribute('hidden') ||
+    el.classList.contains('visually-hidden') ||
+    el.classList.contains('slug') ||
+    el.classList.contains('proofer') ||
+    el.classList.contains('pressview') ||
+    el.classList.contains('stone') ||
+    el.classList.contains('masthead__half--low');
+
   const paintNode = (root: Element) => {
     const walker = document.createTreeWalker(
       root,
       NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            const el = node as Element;
+            if (isSkippedEl(el)) return NodeFilter.FILTER_REJECT;
+            const rect = el.getBoundingClientRect();
+            const y = rect.top - topOffset;
+            if (rect.height > 0 && (y + rect.height < -32 || y > clipBottom + 32)) {
+              return NodeFilter.FILTER_REJECT;
+            }
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      },
     );
 
     const processEl = (el: Element) => {
-      if (
-        el.hasAttribute('hidden') ||
-        el.classList.contains('visually-hidden') ||
-        el.classList.contains('slug') ||
-        el.classList.contains('proofer') ||
-        el.classList.contains('pressview') ||
-        el.classList.contains('stone')
-      ) {
+      if (isSkippedEl(el)) {
         return false;
       }
-      const style = getComputedStyle(el);
-      if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') {
-        return false;
-      }
-
       const rect = el.getBoundingClientRect();
       const y = rect.top - topOffset;
       if (rect.width <= 0 || rect.height <= 0) return true;
       if (y + rect.height < -24 || y > clipBottom + 24) return true;
+      const style = getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') {
+        return false;
+      }
 
       // 1. Background fill
       if (el.classList.contains('patch')) {

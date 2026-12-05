@@ -203,13 +203,15 @@ export function initRoll(
   const maybeLoadNext = async () => {
     if (loadingNext || dead || lastLoaded >= paths.length - 1) return;
     const tail = entries.get(lastLoaded)!;
-    const nearBottom = tail.view.getBoundingClientRect().bottom < window.innerHeight * 2.5;
-    const idle = performance.now() - lastScrollTime > 250 && !isPressBusy();
-    if (nearBottom || (idle && lastLoaded < activeIdx + 1)) {
+    const nearBottom = tail.view.getBoundingClientRect().bottom < window.innerHeight * 2.2;
+    if (nearBottom) {
       loadingNext = true;
       await ensureUpTo(lastLoaded + 1);
       loadingNext = false;
       schedulePrefetch();
+    } else if (performance.now() - lastScrollTime > 400 && !isPressBusy() && !cache.has(lastLoaded + 1)) {
+      // Prefetch next page HTML into memory without mutating the live DOM until scrolled near
+      void fetchPage(lastLoaded + 1);
     }
   };
 

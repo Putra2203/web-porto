@@ -63,17 +63,27 @@ void main() {
   vec3 shade;
 
   if (uKind == 0) {
-    float jitter = grain(gl_FragCoord.xy) - 0.5;
-    vec3 sum = vec3(0.0);
-    for (int tap = 0; tap < 16; tap++) {
-      float along = (float(tap) + 0.5 + jitter) / 16.0 - 0.5;
-      float copy = vWeb.y + uOffset + along * uSmear;
+    vec3 sampled;
+    if (uSmear < 0.0005) {
+      float copy = vWeb.y + uOffset;
       float down = uCopies < 1.5 ? copy
         : uCopies > 2.5 ? (mod(-floor(copy), uCopies) + fract(copy)) / uCopies
         : (floor(copy) == uOld ? 0.5 + fract(copy) * 0.5 : fract(copy) * 0.5);
-      sum += texture(uPlate, vec2(vWeb.x, down), uSoft).rgb;
+      sampled = texture(uPlate, vec2(vWeb.x, down), uSoft).rgb;
+    } else {
+      float jitter = grain(gl_FragCoord.xy) - 0.5;
+      vec3 sum = vec3(0.0);
+      for (int tap = 0; tap < 16; tap++) {
+        float along = (float(tap) + 0.5 + jitter) / 16.0 - 0.5;
+        float copy = vWeb.y + uOffset + along * uSmear;
+        float down = uCopies < 1.5 ? copy
+          : uCopies > 2.5 ? (mod(-floor(copy), uCopies) + fract(copy)) / uCopies
+          : (floor(copy) == uOld ? 0.5 + fract(copy) * 0.5 : fract(copy) * 0.5);
+        sum += texture(uPlate, vec2(vWeb.x, down), uSoft).rgb;
+      }
+      sampled = sum / 16.0;
     }
-    vec3 printed = mix(uPaper, sum / 16.0, uInk);
+    vec3 printed = mix(uPaper, sampled, uInk);
     if (uLoose > 0.5 && dot(normal, toEye) < 0.0) {
       printed = uPaper * 0.7;
       normal = -normal;
@@ -135,8 +145,11 @@ void main() {
   float count = 1.0;
   if (blur > 0.6) {
     float turn = grain(gl_FragCoord.xy) * 6.2831853;
-    for (int tap = 1; tap <= 20; tap++) {
-      float radius = sqrt(float(tap) / 20.0) * blur;
+    int taps = blur > 5.0 ? 16 : 8;
+    float invTaps = 1.0 / float(taps);
+    for (int tap = 1; tap <= 16; tap++) {
+      if (tap > taps) break;
+      float radius = sqrt(float(tap) * invTaps) * blur;
       float angle = float(tap) * 2.3999632 + turn;
       sum += texture(uScene, (gl_FragCoord.xy + radius * vec2(cos(angle), sin(angle))) / uSize).rgb;
       count += 1.0;
@@ -401,7 +414,7 @@ export function createPressEngine(doubleHeight = false, customHeight?: number, e
 
   const width = window.innerWidth;
   const height = customHeight ?? window.innerHeight;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1);
   const gap = 40;
   const copy = doubleHeight ? height * 2 : height;
   const pitch = copy + gap;

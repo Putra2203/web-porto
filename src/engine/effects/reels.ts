@@ -126,6 +126,7 @@ export function initWebReels(scope: ParentNode = document): () => void {
   let stripH = 12;
   let lipH = 68;
   let alive = true;
+  let nearView = false;
   let raf = 0;
   let rebuildTimer = 0;
   let lastY = window.scrollY;
@@ -177,8 +178,17 @@ export function initWebReels(scope: ParentNode = document): () => void {
     reel.frame.toggleAttribute('data-on', amt > 0.01);
   };
 
+  const clearStrips = () => {
+    for (const reel of reels) {
+      reel.frame.replaceChildren();
+      reel.frame.removeAttribute('data-on');
+      reel.strips = [];
+      reel.curled = 0;
+    }
+  };
+
   const buildStrips = () => {
-    if (!alive) return;
+    if (!alive || !nearView) return;
     root.dispatchEvent(new CustomEvent('fold:plating', { detail: view }));
     stripH = Math.max(8, Math.round(window.innerHeight * 0.013));
     lipH = Math.round(stripH * 5.8);
@@ -214,7 +224,8 @@ export function initWebReels(scope: ParentNode = document): () => void {
   };
 
   const syncPositions = () => {
-    if (!alive) return;
+    if (!alive || !nearView) return;
+    if (reels[0].strips.length === 0) return;
     const busy =
       root.hasAttribute('data-press') ||
       root.hasAttribute('data-pressview') ||
@@ -304,15 +315,34 @@ export function initWebReels(scope: ParentNode = document): () => void {
     }
   };
 
+  const io = new IntersectionObserver(
+    (entries) => {
+      const nextNear = entries.some((e) => e.isIntersecting);
+      if (nextNear === nearView) return;
+      nearView = nextNear;
+      if (nearView) {
+        queueRebuild(60);
+      } else {
+        clearTimeout(rebuildTimer);
+        clearStrips();
+      }
+    },
+    { rootMargin: '85% 0px 85% 0px' },
+  );
+  io.observe(view);
+
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', onResize);
   root.addEventListener('fold:slip', onSlip);
   root.addEventListener('fold:shift', onShift);
   root.addEventListener('fold:proof', onProof);
-  document.fonts.ready.then(() => queueRebuild(260));
+  document.fonts.ready.then(() => {
+    if (nearView) queueRebuild(200);
+  });
 
   return () => {
     alive = false;
+    io.disconnect();
     clearTimeout(rebuildTimer);
     cancelAnimationFrame(raf);
     window.removeEventListener('scroll', schedule);

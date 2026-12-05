@@ -363,6 +363,7 @@ html[data-plating] .halftone :is(canvas, img) {
   pointer-events: none;
   opacity: 0;
   overflow: visible;
+  contain: layout style;
 }
 
 .reel[data-on] {
@@ -387,6 +388,7 @@ html[data-plating] .halftone :is(canvas, img) {
   right: 0;
   overflow: hidden;
   backface-visibility: hidden;
+  contain: layout style paint;
 }
 
 .reel--top .reel__strip {
