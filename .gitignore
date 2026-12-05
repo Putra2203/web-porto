@@ -2,6 +2,7 @@
 dist/
 .astro/
 .output/
+.vercel/
 
 # Dependencies
 node_modules/
