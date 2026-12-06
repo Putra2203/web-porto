@@ -4,7 +4,7 @@
  *  2) Page Turn (Facing the paper vs Along the press line)
  *  3) Scroll-driven Press Transitions:
  *     - Page 3 (Craft) -> Page 4 (Career): Deck Descent down to machine.second
- *     - Page 6 (Puzzles) -> Page 7 (Colophon): Press Line Travel
+ *     - Page 5 (Contact) -> Page 6 (Colophon): Press Line Travel
  */
 import {
   clamp,
@@ -535,7 +535,7 @@ function renderPressLine(press: PressEngine, copies: number, pose: PressrunPose,
 /**
  * Scroll-driven inter-page 3D press transitions (1:1 match with thefold.news):
  *  - data-pressrun="over": Craft -> Career (camera pulls back straight, descends over deck lip)
- *  - data-pressrun="line": Puzzles -> Colophon (camera rides sideways along the full press line)
+ *  - data-pressrun="line": Contact -> Colophon (camera rides sideways along the full press line)
  * Pre-plates 1 prior page per frame starting at 300% viewport margin, mounts the instant spacer.top < press.height
  * (zero blank gray gap before or after), and dispatches fold:firstscreen so incoming DOM never flashes unprinted.
  */
@@ -596,7 +596,6 @@ export function initPressrunTransition(scope: ParentNode = document): () => void
   const isBusy = () =>
     root.hasAttribute('data-turning') ||
     root.hasAttribute('data-press') ||
-    root.hasAttribute('data-stone') ||
     document.querySelector('.pressview, canvas.press:not(.pressrun__press)') !== null;
 
   const syncVisibility = () => {
@@ -744,7 +743,13 @@ export function initPressrunTransition(scope: ParentNode = document): () => void
     if (inView) {
       while (st.steps.length) st.steps.shift()!();
     } else {
-      st.steps.shift()?.();
+      if (st.steps.length > 0) {
+        st.steps.shift()?.();
+      } else {
+        // Pre-plating finished & spacer not in view — sleep rAF until next scroll (0% idle CPU)
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
       setMounted(false);
       return;
     }
@@ -806,7 +811,11 @@ export function initPressrunTransition(scope: ParentNode = document): () => void
     }
   };
   const onScrollWake = () => {
-    if (near || !alive) return;
+    if (!alive) return;
+    if (near) {
+      if (!raf) raf = requestAnimationFrame(tick);
+      return;
+    }
     const r = spacer.getBoundingClientRect();
     const pad = window.innerHeight * 3;
     if (r.top < pad && r.bottom > -pad) {

@@ -17,7 +17,7 @@ import {
   smoothstep,
 } from '../core/motion';
 import { plateElements } from '../core/plating';
-import { isHalftoneLouped, notifyLoupes, setLoupeProjection } from '../halftone/renderer';
+import { getHalftoneVersion, isHalftoneLouped, notifyLoupes, setLoupeProjection } from '../halftone/renderer';
 import { buildViewMatrix, compileProgram, smootherstep } from './math';
 import { createPressEngine, type PressEngine } from './press';
 
@@ -292,6 +292,7 @@ function initPressRoomFold(scope: ParentNode): () => void {
     height: number;
     down: number;
     ground: string;
+    lastVer: number;
   }> = [];
 
   const visH = () => window.innerHeight - (slug?.offsetHeight ?? 0);
@@ -357,6 +358,7 @@ function initPressRoomFold(scope: ParentNode): () => void {
         height: r.height,
         down: r.top - (foldBot - h),
         ground: paper,
+        lastVer: getHalftoneVersion(c),
       });
     }
     root.removeAttribute('data-plating');
@@ -367,6 +369,9 @@ function initPressRoomFold(scope: ParentNode): () => void {
     for (const pt of patches) {
       const sy = foldBot - press.height + pt.down;
       if (sy + pt.height < 0 || sy > window.innerHeight || pt.from.width === 0) continue;
+      const ver = getHalftoneVersion(pt.from);
+      if (ver === pt.lastVer) continue;
+      pt.lastVer = ver;
       const pctx = pt.patch.getContext('2d')!;
       const { width: pw, height: ph } = pt.patch;
       pctx.setTransform(1, 0, 0, 1, 0, 0);

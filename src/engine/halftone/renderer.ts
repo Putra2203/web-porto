@@ -40,6 +40,7 @@ interface HalftoneState {
   imageSrc?: string;
   posedAt?: number;
   sharpen?: number;
+  frameCache?: Map<number, HTMLCanvasElement>;
 }
 
 interface LoupeProjection {
@@ -50,6 +51,15 @@ interface LoupeProjection {
 const stateMap = new WeakMap<HTMLCanvasElement, HalftoneState>();
 const loupePosMap = new WeakMap<HTMLCanvasElement, { x: number; y: number }>();
 const poseMap = new WeakMap<HTMLCanvasElement, HalftonePose>();
+const versionMap = new WeakMap<HTMLCanvasElement, number>();
+
+export function getHalftoneVersion(canvas: HTMLCanvasElement): number {
+  return versionMap.get(canvas) ?? 0;
+}
+
+function bumpVersion(canvas: HTMLCanvasElement): void {
+  versionMap.set(canvas, (versionMap.get(canvas) ?? 0) + 1);
+}
 
 let rawPointer: { x: number; y: number } | null = null;
 let hitElement: Element | null = null;
@@ -218,6 +228,10 @@ function paintHalftone(
 function clearState(st: HalftoneState | undefined): void {
   if (!st) return;
   clearTimeout(st.sharpen);
+  if (st.frameCache) {
+    disposeCanvas(...st.frameCache.values());
+    st.frameCache.clear();
+  }
   disposeCanvas(st.rest, st.colorCanvas, ...(st.scratch ?? []));
   st.fine = undefined;
   st.coarse = undefined;
@@ -235,6 +249,7 @@ function drawRest(canvas: HTMLCanvasElement): HalftoneState | undefined {
 }
 
 function composite(canvas: HTMLCanvasElement): void {
+  bumpVersion(canvas);
   const pos = loupePosMap.get(canvas);
   if (!pos) {
     drawRest(canvas);
@@ -315,6 +330,46 @@ export function setHalftonePose(canvas: HTMLCanvasElement, pose: HalftonePose): 
   composite(canvas);
 }
 
+/**
+ * Lazy Frame-Cached Loop Renderer:
+ * Returns true if a cold frame was freshly baked (so callers can stagger 1 bake/tick),
+ * or false on an instant cached blit (<0.05ms, zero getImageData / zero screenDots).
+ */
+export function setHalftoneLoopFrame(
+  canvas: HTMLCanvasElement,
+  frameIdx: number,
+  pose: HalftonePose,
+): boolean {
+  poseMap.set(canvas, pose);
+  const st = stateMap.get(canvas);
+  if (!st) return false;
+
+  st.frameCache ??= new Map();
+  const cached = st.frameCache.get(frameIdx);
+  if (cached) {
+    st.pose = pose;
+    st.fine = undefined;
+    const rctx = st.rest.getContext('2d');
+    if (rctx) {
+      rctx.setTransform(1, 0, 0, 1, 0, 0);
+      rctx.clearRect(0, 0, st.rest.width, st.rest.height);
+      rctx.drawImage(cached, 0, 0);
+    }
+    composite(canvas);
+    return false;
+  }
+
+  setHalftonePose(canvas, pose);
+  if (st.rest.width > 0 && st.rest.height > 0) {
+    const snap = document.createElement('canvas');
+    snap.width = st.rest.width;
+    snap.height = st.rest.height;
+    snap.getContext('2d')?.drawImage(st.rest, 0, 0);
+    st.frameCache.set(frameIdx, snap);
+  }
+  return true;
+}
+
 export function renderHalftoneCanvas(canvas: HTMLCanvasElement): void {
   const key = canvas.dataset.halftone ?? '';
   const painter = HALFTONE_PAINTERS[key];
@@ -325,7 +380,7 @@ export function renderHalftoneCanvas(canvas: HTMLCanvasElement): void {
 
   const style = getComputedStyle(canvas);
   const pitch = Number(canvas.dataset.pitch) || Number(style.getPropertyValue('--dot-pitch')) || 6;
-  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
   const plates: PlateSpec[] = [
     { plate: 'k', degrees: 45, ink: style.getPropertyValue('--ink-soft').trim() || '#58544e' },
   ];

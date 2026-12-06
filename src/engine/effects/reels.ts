@@ -143,6 +143,7 @@ export function initWebReels(scope: ParentNode = document): () => void {
     copy.style.width = `${view.offsetWidth}px`;
     copy.style.pointerEvents = 'none';
     copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    copy.querySelectorAll('script, [hidden]').forEach((el) => el.remove());
     copy.querySelectorAll('canvas').forEach((el) => {
       el.removeAttribute('data-halftone');
       el.removeAttribute('data-hybrid');
@@ -230,8 +231,7 @@ export function initWebReels(scope: ParentNode = document): () => void {
       root.hasAttribute('data-press') ||
       root.hasAttribute('data-pressview') ||
       root.hasAttribute('data-run') ||
-      root.hasAttribute('data-turning') ||
-      root.hasAttribute('data-stone');
+      root.hasAttribute('data-turning');
 
     const rect = view.getBoundingClientRect();
     const vh = window.innerHeight - (slug?.offsetHeight ?? 0);
@@ -267,7 +267,7 @@ export function initWebReels(scope: ParentNode = document): () => void {
     lastY = y;
     syncPositions();
 
-    const nextBlur = Math.abs(vel) > 5 ? Math.min(7, (Math.abs(vel) - 5) * 0.22) : 0;
+    const nextBlur = Math.abs(vel) > 12 ? Math.min(6, (Math.abs(vel) - 12) * 0.22) : 0;
     if (Math.abs(nextBlur - blurAmt) > 0.2 || (nextBlur === 0 && blurAmt !== 0)) {
       blurAmt = nextBlur;
       blurEl.setAttribute('stdDeviation', `0 ${Math.max(0.001, blurAmt).toFixed(2)}`);
