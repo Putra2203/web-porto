@@ -40,10 +40,8 @@
     <rect x="297" y="0" width="96" height="15" fill="#e4d265" />
     <!-- Cyan over Magenta (screen mix) -->
     <rect x="396" y="0" width="96" height="15" fill="#c7bdd6" />
-    <!-- Cyan over Yellow (screen mix) -->
-    <rect x="495" y="0" width="96" height="15" fill="#c5ddd3" />
     <!-- Magenta over Yellow (screen mix) -->
-    <rect x="594" y="0" width="96" height="15" fill="#ebd1bd" />
+    <rect x="495" y="0" width="96" height="15" fill="#ebd1bd" />
 
     <g font-family="'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#a9a59d">
       <text x="0" y="28">FOLD</text>
@@ -51,8 +49,7 @@
       <text x="198" y="28">CRAFT</text>
       <text x="297" y="28">CAREER</text>
       <text x="396" y="28">CUT &amp; PASTE</text>
-      <text x="495" y="28">PUZZLES</text>
-      <text x="594" y="28">COLOPHON</text>
+      <text x="495" y="28">COLOPHON</text>
     </g>
 
     <!-- Registration Crosshair Target -->
@@ -104,7 +101,7 @@
   <!-- Double-Ruled Dateline Bar -->
   <g transform="translate(46, 240)">
     <line x1="0" y1="0" x2="1108" y2="0" stroke="#e0dcd3" stroke-width="2.2" />
-    <text x="0" y="21" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.1" fill="#a9a59d">ASTRO 5 SSG · 5 WEBGL2 ENGINES · 14 GLSL SHADERS</text>
+    <text x="0" y="21" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.1" fill="#a9a59d">ASTRO 5 SSG · 4 WEBGL2 ENGINES · 12 GLSL SHADERS</text>
     <text x="554" y="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" font-style="italic" fill="#e0dcd3">Every build live. None of it boilerplate.</text>
     <text x="1108" y="21" text-anchor="end" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.1" fill="#a9a59d">FIRST EDITION · DKI JAKARTA, INDONESIA</text>
     <line x1="0" y1="32" x2="1108" y2="32" stroke="#e0dcd3" stroke-width="1" />

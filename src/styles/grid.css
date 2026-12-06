@@ -181,7 +181,7 @@ hr {
   display: none;
 }
 
-/* Pressrun spacer between pages (Craft->Career deck descent, Puzzles->Colophon line travel) */
+/* Pressrun spacer between pages (Craft->Career deck descent, Contact->Colophon line travel) */
 .pressrun {
   height: 300lvh;
   position: relative;

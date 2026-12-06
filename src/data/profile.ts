@@ -46,7 +46,7 @@ export const PROFILE = {
     location: 'Semarang, Central Java, Indonesia',
   },
   figures: [
-    { value: '5', label: 'TEAMS & ENGAGEMENTS' },
+    { value: '5', label: 'WORK EXPERIENCES' },
     { value: '6+', label: 'LIVE PLATFORMS SHIPPED' },
     { value: '3', label: 'PRODUCTS AT TECHAREA' },
     { value: '2022–25', label: 'UDINUS INFORMATICS' },

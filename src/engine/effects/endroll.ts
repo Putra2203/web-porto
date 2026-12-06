@@ -110,7 +110,6 @@ export function initEndroll(
     const busy =
       root.hasAttribute('data-turning') ||
       root.hasAttribute('data-press') ||
-      root.hasAttribute('data-stone') ||
       document.querySelector('.pressview, canvas.press:not(.endroll__press)') !== null;
 
     const restingAtBottom = isAtBottom() && !scrolled && !busy && isMotionOn();

@@ -55,7 +55,6 @@ export function plateElements(
     el.classList.contains('slug') ||
     el.classList.contains('proofer') ||
     el.classList.contains('pressview') ||
-    el.classList.contains('stone') ||
     el.classList.contains('masthead__half--low');
 
   const paintNode = (root: Element) => {
@@ -166,7 +165,7 @@ export function plateElements(
           if (!parent) continue;
           if (
             parent.closest(
-              '.visually-hidden, .slug, .proofer, .pressview, .stone, [hidden], .masthead__half--low',
+              '.visually-hidden, .slug, .proofer, .pressview, [hidden], .masthead__half--low',
             )
           ) {
             continue;

@@ -1,7 +1,7 @@
 /**
  * Master Client Boot — Erdin Putra Editorial Broadsheet Portfolio
  * Initializes global chrome + Lenis + One Continuous Roll + code-split page modules.
- * Page-specific engines (Reels, Markup, Leading, Scissors, Puzzles/3D Stone, Pie, Endroll,
+ * Page-specific engines (Reels, Markup, Leading, Scissors, Pie, Endroll,
  * 404 Spike, Proof Studies, and PRESS view) load on demand via dynamic import() to keep
  * initial load lean with zero change to any visual animation.
  */
@@ -145,11 +145,6 @@ function mountView(scope: HTMLElement): () => void {
         };
       }),
     );
-  }
-
-  // Back page — Puzzles (+ 3D Metal Type Composing Stone)
-  if (scope.querySelector('[data-puzzle]')) {
-    fns.push(lazyInit(async () => (await import('./effects/puzzles')).initPuzzles(scope)));
   }
 
   // Last page — Colophon (Pied Type gravity sandpile & Last Copy fold/throw)
